@@ -98,7 +98,7 @@
       </div>
       <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#151E2E] border border-[#1F2B40] text-xs font-medium text-slate-300">
         <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-        AXIS • ARCHITECTURE 1.0
+        AXIS • ARCHITECTURE 1.1
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white mt-5">
         Your life,<br><span class="bg-gradient-to-r from-sky-400 via-violet-400 to-rose-400 bg-clip-text text-transparent">aligned.</span>
@@ -251,7 +251,9 @@
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <i class="fa-solid fa-receipt text-amber-400"></i> Contas Pendentes (<span id="dash-bills-month" class="capitalize"></span>)
             </h2>
-            <button onclick="switchTab('financas', 'fluxo')" class="text-[11px] text-violet-300 hover:underline">Ver fluxo por data</button>
+            <button onclick="switchTab('financas', 'reserva')" class="text-[11px] text-emerald-300 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-piggy-bank text-[10px]"></i> Quanto guardar?
+            </button>
           </div>
           <div id="dash-bills-list" class="space-y-2"></div>
         </div>
@@ -303,18 +305,23 @@
 
       <!-- ==================== 2. FINANCEIRO ==================== -->
       <section id="tab-financas" class="tab-section hidden space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="font-display font-bold text-lg text-white">Financeiro</h2>
-            <p class="text-[11px] text-slate-400">Extrato, fluxo por data e gráficos</p>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-lg text-white">Financeiro</h2>
+              <p class="text-[11px] text-slate-400">Extrato editável, fluxo, gráficos e reserva</p>
+            </div>
           </div>
-          <div class="flex p-1 rounded-xl bg-[#0F1623] border border-[#1F2B40]">
-            <button onclick="setFinanceSubtab('lista')" id="subtab-fin-lista" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">Extrato</button>
-            <button onclick="setFinanceSubtab('fluxo')" id="subtab-fin-fluxo" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+          <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#0F1623] border border-[#1F2B40]">
+            <button onclick="setFinanceSubtab('lista')" id="subtab-fin-lista" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all justify-center">Extrato</button>
+            <button onclick="setFinanceSubtab('fluxo')" id="subtab-fin-fluxo" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1">
               <i class="fa-solid fa-timeline text-[10px]"></i> Fluxo
             </button>
-            <button onclick="setFinanceSubtab('graficos')" id="subtab-fin-graficos" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <button onclick="setFinanceSubtab('graficos')" id="subtab-fin-graficos" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1">
               <i class="fa-solid fa-chart-pie text-[10px]"></i> Gráficos
+            </button>
+            <button onclick="setFinanceSubtab('reserva')" id="subtab-fin-reserva" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1">
+              <i class="fa-solid fa-piggy-bank text-[10px]"></i> Reserva
             </button>
           </div>
         </div>
@@ -462,6 +469,99 @@
             </div>
           </div>
         </div>
+
+        <!-- SUB-ABA 4: RESERVA & ECONOMIA INTELIGENTE -->
+        <div id="view-fin-reserva" class="hidden space-y-4">
+          <!-- Card Principal: Capacidade Real de Aporte -->
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-950/50 via-[#0F1623] to-[#151E2E] border border-emerald-500/30 p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                  <i class="fa-solid fa-shield-halved"></i> Aporte Seguro Recomendado
+                </span>
+                <div id="res-safe-amount" class="font-display font-extrabold text-2xl text-white mt-2">R$ 0,00</div>
+                <p id="res-safe-desc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[#1F2B40]/80 text-xs">
+              <div class="p-2.5 rounded-xl bg-[#080C14]/70 border border-[#1F2B40]">
+                <span class="text-[10px] text-slate-400 block">Sobra Final do Mês</span>
+                <span id="res-month-surplus" class="font-display font-bold text-sm text-slate-100 mt-0.5 block">R$ 0,00</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#080C14]/70 border border-[#1F2B40]">
+                <span class="text-[10px] text-slate-400 block">Comprometimento Renda</span>
+                <span id="res-commitment-pct" class="font-display font-bold text-sm text-sky-300 mt-0.5 block">0%</span>
+              </div>
+            </div>
+
+            <div id="res-open-bills-alert" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 flex items-start gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>
+              <span id="res-open-bills-text"></span>
+            </div>
+          </div>
+
+          <!-- Diagnóstico de Onde Economizar -->
+          <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-violet-400"></i> Diagnóstico de Economia
+              </h3>
+              <span class="text-[10px] text-slate-400">Meta ideal: 20%</span>
+            </div>
+            <div id="res-insights-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Simulador Rápido Caixinha Nubank / Mercado Pago (100% CDI) -->
+          <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-chart-line text-emerald-400"></i> Simulador Caixinha / Mercado Pago
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Estimativa rendendo ~100% do CDI (líquido aprox.)</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="res-sim-input" class="text-slate-400">Valor para guardar neste mês:</label>
+                <div class="flex items-center gap-1 bg-[#151E2E] border border-[#1F2B40] rounded-lg px-2 py-1">
+                  <span class="text-xs text-slate-400">R$</span>
+                  <input type="number" step="10" min="0" id="res-sim-input" oninput="updateCdiSimulation()" class="w-24 bg-transparent text-right font-display font-bold text-sm text-white focus:outline-none" />
+                </div>
+              </div>
+              <input type="range" id="res-sim-slider" min="0" max="3000" step="10" oninput="syncSimSlider(this.value)" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="p-2.5 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-center">
+                <span class="text-[10px] text-slate-400 block">Em 1 mês</span>
+                <span id="sim-1m" class="font-display font-bold text-xs text-emerald-400 mt-0.5 block">R$ 0,00</span>
+                <span id="sim-1m-gain" class="text-[9px] text-slate-400">+R$ 0,00</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-center">
+                <span class="text-[10px] text-slate-400 block">Em 6 meses</span>
+                <span id="sim-6m" class="font-display font-bold text-xs text-emerald-400 mt-0.5 block">R$ 0,00</span>
+                <span id="sim-6m-gain" class="text-[9px] text-slate-400">+R$ 0,00</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#151E2E] border border-emerald-500/30 text-center">
+                <span class="text-[10px] text-emerald-300 block">Em 12 meses</span>
+                <span id="sim-12m" class="font-display font-bold text-xs text-emerald-300 mt-0.5 block">R$ 0,00</span>
+                <span id="sim-12m-gain" class="text-[9px] text-emerald-400/80">+R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#080C14]/70 border border-[#1F2B40] flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Se guardar esse valor todo mês por 1 ano:</span>
+              <span id="sim-recurring-12m" class="font-display font-bold text-white">R$ 0,00</span>
+            </div>
+
+            <button onclick="sendReserveToGoal()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bullseye"></i> Somar esse valor em uma Meta
+            </button>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== 3. AGENDA / CALENDÁRIO ==================== -->
@@ -558,18 +658,18 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL DE CADASTRO RÁPIDO ==================== -->
+  <!-- ==================== MODAL DE CADASTRO E EDIÇÃO ==================== -->
   <div id="create-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="slide-up w-full max-w-lg bg-[#0F1623] border-t sm:border border-[#1F2B40] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-base text-white">Adicionar ao AXIS</h3>
+        <h3 id="modal-title" class="font-display font-bold text-base text-white">Adicionar ao AXIS</h3>
         <button onclick="closeCreateModal()" class="w-8 h-8 rounded-xl bg-[#151E2E] text-slate-400 hover:text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Seletor de Módulo dentro do Modal -->
-      <div class="flex gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[#1F2B40]">
+      <div id="modal-type-bar" class="flex gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[#1F2B40]">
         <button onclick="setModalType('Financas')" data-mtype="Financas" class="mtype-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">Finança</button>
         <button onclick="setModalType('Tarefas')" data-mtype="Tarefas" class="mtype-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">Tarefa</button>
         <button onclick="setModalType('Agenda')" data-mtype="Agenda" class="mtype-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">Agenda</button>
@@ -645,11 +745,12 @@
       rotinaSubtab: 'tarefas',
       planosSubtab: 'metas',
       financeSubtab: 'lista',
-      flowMode: 'previsto', // 'previsto' ou 'realizado'
+      flowMode: 'previsto',
       selectedFinanceMonth: '',
       financeTypeFilter: 'Todos',
       showPastEvents: false,
       modalType: 'Financas',
+      editingRecord: null, // { aba, id } quando estiver editando
       data: {
         Financas: [],
         Agenda: [],
@@ -757,16 +858,19 @@
       document.getElementById('view-fin-lista').classList.toggle('hidden', sub !== 'lista');
       document.getElementById('view-fin-fluxo').classList.toggle('hidden', sub !== 'fluxo');
       document.getElementById('view-fin-graficos').classList.toggle('hidden', sub !== 'graficos');
+      document.getElementById('view-fin-reserva').classList.toggle('hidden', sub !== 'reserva');
 
-      const activeClass = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white flex items-center gap-1';
-      const inactiveClass = 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 flex items-center gap-1';
+      const activeClass = 'py-1.5 rounded-lg text-[11px] font-semibold bg-[#151E2E] text-white flex items-center justify-center gap-1';
+      const inactiveClass = 'py-1.5 rounded-lg text-[11px] font-medium text-slate-400 flex items-center justify-center gap-1';
 
       document.getElementById('subtab-fin-lista').className = sub === 'lista' ? activeClass : inactiveClass;
       document.getElementById('subtab-fin-fluxo').className = sub === 'fluxo' ? activeClass : inactiveClass;
       document.getElementById('subtab-fin-graficos').className = sub === 'graficos' ? activeClass : inactiveClass;
+      document.getElementById('subtab-fin-reserva').className = sub === 'reserva' ? activeClass : inactiveClass;
 
       if (sub === 'fluxo') renderCashflowTimeline();
       if (sub === 'graficos') renderFinanceCharts();
+      if (sub === 'reserva') renderReserveTab();
     }
 
     function setFlowMode(mode) {
@@ -958,11 +1062,14 @@
                   ${resp ? `<span>• Pagar por: <strong class="text-slate-300">${escapeHtml(resp === 'Ambas' ? 'Ambas (50/50)' : resp)}</strong></span>` : ''}
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <div class="text-right">
                   <span class="font-display font-bold text-xs text-slate-100 block">${formatBRL(effectiveVal)}</span>
                   ${isIndividualView && shared ? `<span class="text-[9px] text-violet-300 block">50% de ${formatBRL(f.Valor)}</span>` : ''}
                 </div>
+                <button onclick="openEditFinanceModal('${f.ID}')" title="Editar valor/data" class="w-7 h-7 rounded-lg bg-[#0F1623] hover:bg-sky-500/20 text-slate-400 hover:text-sky-300 border border-[#1F2B40] flex items-center justify-center">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
                 <button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition-all">
                   Dar baixa
                 </button>
@@ -1062,7 +1169,7 @@
       }
     }
 
-    // 2. FINANCEIRO (EXTRATO + FLUXO POR DATA + GRÁFICOS)
+    // 2. FINANCEIRO (EXTRATO + FLUXO POR DATA + GRÁFICOS + RESERVA)
     function renderFinancas() {
       const today = getLocalTodayStr();
       const currentYM = today.slice(0, 7);
@@ -1108,6 +1215,9 @@
       }
       if (state.financeSubtab === 'graficos') {
         renderFinanceCharts();
+      }
+      if (state.financeSubtab === 'reserva') {
+        renderReserveTab();
       }
 
       let items = [...monthItems];
@@ -1183,7 +1293,10 @@
               </div>
               <div class="flex items-center gap-1.5">
                 ${actionButton}
-                <button onclick="handleDelete('Financas', '${f.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
+                <button onclick="openEditFinanceModal('${f.ID}')" title="Editar lançamento" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center">
+                  <i class="fa-solid fa-pen text-[11px]"></i>
+                </button>
+                <button onclick="handleDelete('Financas', '${f.ID}')" title="Excluir" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
                   <i class="fa-solid fa-trash-can text-[11px]"></i>
                 </button>
               </div>
@@ -1209,7 +1322,6 @@
 
       const monthItems = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(selectedMonth));
 
-      // Cálculo por Quinzena (1 a 15 vs 16 a 31)
       let q1In = 0, q1Out = 0, q2In = 0, q2Out = 0;
       monthItems.forEach(f => {
         const day = Number((f.Data || '0000-00-01').split('-')[2]) || 1;
@@ -1239,7 +1351,6 @@
       q2BalEl.textContent = formatBRL(q2Bal);
       q2BalEl.className = q2Bal < 0 ? 'text-rose-400' : 'text-emerald-400';
 
-      // Ordena cronologicamente por data; no mesmo dia, Entradas vêm antes de Saídas
       const sorted = [...monthItems].sort((a, b) => {
         const dCmp = (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
         if (dCmp !== 0) return dCmp;
@@ -1309,9 +1420,14 @@
                   ${isNegativeAfter ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">Falta saldo!</span>` : ''}
                 </div>
 
-                <button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : isEntrada ? 'bg-sky-500/15 text-sky-300 border border-sky-500/35' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'}">
-                  ${isPago ? (isEntrada ? 'Recebido ✓' : 'Pago ✓') : (isEntrada ? 'Confirmar entrada' : 'Dar baixa')}
-                </button>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openEditFinanceModal('${f.ID}')" title="Editar valor" class="w-6 h-6 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-300 flex items-center justify-center">
+                    <i class="fa-solid fa-pen text-[9px]"></i>
+                  </button>
+                  <button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : isEntrada ? 'bg-sky-500/15 text-sky-300 border border-sky-500/35' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'}">
+                    ${isPago ? (isEntrada ? 'Recebido ✓' : 'Pago ✓') : (isEntrada ? 'Confirmar entrada' : 'Dar baixa')}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1436,6 +1552,219 @@
           </div>
         `;
       }).join('');
+    }
+
+    // 2.4 RESERVA & INTELIGÊNCIA DE ECONOMIA
+    function renderReserveTab() {
+      const selectedMonth = state.selectedFinanceMonth;
+      const monthItems = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(selectedMonth));
+
+      let entradas = 0, totalSaidas = 0, faturasAbertas = 0, qtdFaturasAbertas = 0;
+      const categoryMap = {};
+
+      monthItems.forEach(f => {
+        const val = getEffectiveFinanceAmount(f);
+        if (f.Tipo === 'Entrada') {
+          entradas += val;
+        } else {
+          totalSaidas += val;
+          if (f.Status !== 'Pago') {
+            faturasAbertas += val;
+            qtdFaturasAbertas++;
+          }
+          const cat = (f.Categoria || '').trim() || f.Tipo || 'Outros';
+          categoryMap[cat] = (categoryMap[cat] || 0) + val;
+        }
+      });
+
+      const sobraFinal = entradas - totalSaidas;
+
+      // Calcula o menor saldo intermediário no fluxo cronológico para evitar guardar dinheiro que fará falta antes do próximo recebimento
+      const sorted = [...monthItems].sort((a, b) => {
+        const dCmp = (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
+        if (dCmp !== 0) return dCmp;
+        return (a.Tipo === 'Entrada' ? 0 : 1) - (b.Tipo === 'Entrada' ? 0 : 1);
+      });
+
+      let running = 0;
+      let minRunningAfterFirstIncome = Infinity;
+      let sawIncome = false;
+
+      sorted.forEach(f => {
+        const val = getEffectiveFinanceAmount(f);
+        if (f.Tipo === 'Entrada') {
+          running += val;
+          sawIncome = true;
+        } else {
+          running -= val;
+          if (sawIncome && running < minRunningAfterFirstIncome) {
+            minRunningAfterFirstIncome = running;
+          }
+        }
+      });
+
+      let aporteSeguro = 0;
+      if (sobraFinal > 0) {
+        if (sawIncome && minRunningAfterFirstIncome !== Infinity) {
+          aporteSeguro = Math.max(0, Math.min(sobraFinal, minRunningAfterFirstIncome));
+        } else {
+          aporteSeguro = sobraFinal;
+        }
+      }
+
+      const commitmentPct = entradas > 0 ? Math.round((totalSaidas / entradas) * 100) : (totalSaidas > 0 ? 100 : 0);
+
+      document.getElementById('res-safe-amount').textContent = formatBRL(aporteSeguro);
+      document.getElementById('res-month-surplus').textContent = formatBRL(sobraFinal);
+      document.getElementById('res-month-surplus').className = `font-display font-bold text-sm mt-0.5 block ${sobraFinal < 0 ? 'text-rose-400' : 'text-emerald-300'}`;
+      document.getElementById('res-commitment-pct').textContent = `${commitmentPct}%`;
+      document.getElementById('res-commitment-pct').className = `font-display font-bold text-sm mt-0.5 block ${commitmentPct > 85 ? 'text-rose-400' : commitmentPct > 70 ? 'text-amber-300' : 'text-emerald-300'}`;
+
+      const safeDescEl = document.getElementById('res-safe-desc');
+      if (sobraFinal <= 0) {
+        safeDescEl.textContent = 'Neste mês as saídas previstas empatam ou superam as entradas. Foque em quitar as faturas antes de separar dinheiro para a Caixinha.';
+      } else if (aporteSeguro < sobraFinal) {
+        safeDescEl.textContent = `Sua sobra final é ${formatBRL(sobraFinal)}, mas há um aperto intermediário entre datas de vencimento. Guarde até ${formatBRL(aporteSeguro)} agora e o restante após o próximo recebimento.`;
+      } else {
+        safeDescEl.textContent = `Seu fluxo está folgado durante todo o mês! Você pode transferir até ${formatBRL(aporteSeguro)} para a Caixinha Nubank ou Mercado Pago sem comprometer nenhuma fatura.`;
+      }
+
+      const alertBox = document.getElementById('res-open-bills-alert');
+      if (qtdFaturasAbertas > 0) {
+        alertBox.classList.remove('hidden');
+        document.getElementById('res-open-bills-text').innerHTML = `Você ainda tem <strong>${qtdFaturasAbertas} lançamento(s) em aberto</strong> somando <strong>${formatBRL(faturasAbertas)}</strong>. Se alguma fatura de cartão aumentar até fechar, atualize pelo ícone de lápis no Extrato.`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // Insights objetivos de economia
+      const insightsEl = document.getElementById('res-insights-list');
+      const insights = [];
+
+      if (entradas > 0) {
+        const meta20 = entradas * 0.20;
+        if (sobraFinal >= meta20) {
+          insights.push({
+            icon: 'fa-circle-check text-emerald-400',
+            title: 'Meta de 20% atingida',
+            desc: `Você está poupando ${Math.round((sobraFinal / entradas) * 100)}% da renda deste mês (acima do ideal de ${formatBRL(meta20)}).`
+          });
+        } else {
+          const gap = Math.max(0, meta20 - Math.max(0, sobraFinal));
+          insights.push({
+            icon: 'fa-bullseye text-amber-400',
+            title: `Meta recomendada: ${formatBRL(meta20)} (20% da renda)`,
+            desc: `Reduzir ${formatBRL(gap)} nos gastos variáveis deste mês já coloca você na faixa saudável de reserva.`
+          });
+        }
+      }
+
+      const topCat = Object.entries(categoryMap).sort((a, b) => b[1] - a[1])[0];
+      if (topCat && totalSaidas > 0) {
+        const [catName, catVal] = topCat;
+        const catPct = Math.round((catVal / totalSaidas) * 100);
+        const cut15 = catVal * 0.15;
+        insights.push({
+          icon: 'fa-scissors text-sky-400',
+          title: `Maior peso: ${escapeHtml(catName)} (${catPct}% das saídas)`,
+          desc: `Total de ${formatBRL(catVal)}. Cortar 15% nessa frente libera +${formatBRL(cut15)} direto para render.`
+        });
+      }
+
+      if (!insights.length) {
+        insightsEl.innerHTML = `<p class="text-xs text-slate-500">Cadastre suas receitas e faturas do mês para gerar recomendações personalizadas.</p>`;
+      } else {
+        insightsEl.innerHTML = insights.map(item => `
+          <div class="p-3 rounded-xl bg-[#151E2E]/90 border border-[#1F2B40] flex items-start gap-2.5">
+            <i class="fa-solid ${item.icon} text-xs mt-0.5 shrink-0"></i>
+            <div>
+              <div class="text-xs font-bold text-white">${item.title}</div>
+              <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Inicializa o simulador com o aporte seguro (ou R$ 200 padrão se estiver zerado)
+      const simInput = document.getElementById('res-sim-input');
+      const simSlider = document.getElementById('res-sim-slider');
+      const initialSimVal = Math.round(aporteSeguro > 0 ? aporteSeguro : 200);
+      simSlider.max = Math.max(3000, Math.ceil(initialSimVal / 500) * 500);
+      simSlider.value = initialSimVal;
+      simInput.value = initialSimVal;
+      updateCdiSimulation();
+    }
+
+    function syncSimSlider(val) {
+      document.getElementById('res-sim-input').value = val;
+      updateCdiSimulation();
+    }
+
+    function updateCdiSimulation() {
+      const principal = Math.max(0, Number(document.getElementById('res-sim-input').value) || 0);
+      const slider = document.getElementById('res-sim-slider');
+      if (principal <= Number(slider.max)) slider.value = principal;
+
+      // Taxa líquida mensal aproximada considerando ~100% CDI (Selic ~11,25% a.a. -> ~0,89% bruto -> ~0,72% líquido após IR)
+      const monthlyRate = 0.0072;
+
+      const calcCompound = (months) => {
+        const total = principal * Math.pow(1 + monthlyRate, months);
+        return { total, gain: total - principal };
+      };
+
+      const m1 = calcCompound(1);
+      const m6 = calcCompound(6);
+      const m12 = calcCompound(12);
+
+      // Aporte mensal recorrente durante 12 meses
+      let recurringTotal = 0;
+      for (let i = 0; i < 12; i++) {
+        recurringTotal = (recurringTotal + principal) * (1 + monthlyRate);
+      }
+
+      document.getElementById('sim-1m').textContent = formatBRL(m1.total);
+      document.getElementById('sim-1m-gain').textContent = `+${formatBRL(m1.gain)}`;
+
+      document.getElementById('sim-6m').textContent = formatBRL(m6.total);
+      document.getElementById('sim-6m-gain').textContent = `+${formatBRL(m6.gain)}`;
+
+      document.getElementById('sim-12m').textContent = formatBRL(m12.total);
+      document.getElementById('sim-12m-gain').textContent = `+${formatBRL(m12.gain)}`;
+
+      document.getElementById('sim-recurring-12m').textContent = formatBRL(recurringTotal);
+    }
+
+    function sendReserveToGoal() {
+      const amount = Math.max(0, Number(document.getElementById('res-sim-input').value) || 0);
+      if (amount <= 0) {
+        showToast('Digite um valor maior que zero para guardar.', 'error');
+        return;
+      }
+
+      const moneyGoals = filterBySpace(state.data.Metas).filter(m => (m.Unidade || '').trim() === 'R$' && m.Status !== 'Concluida');
+      if (!moneyGoals.length) {
+        showToast('Crie uma Meta em R$ na aba Planos primeiro!', 'info');
+        switchTab('planos', 'metas');
+        return;
+      }
+
+      const goal = moneyGoals[0];
+      const atual = Number(goal.ValorAtual) || 0;
+      const alvo = Number(goal.ValorAlvo) || 0;
+      const novoValor = atual + amount;
+      const status = novoValor >= alvo ? 'Concluida' : 'Em andamento';
+
+      if (!confirm(`Adicionar ${formatBRL(amount)} na meta "${goal.Titulo}"?\n(Novo acumulado: ${formatBRL(novoValor)})`)) return;
+
+      showToast('Atualizando meta...', 'info');
+      callAxisApi('updateRecord', { aba: 'Metas', id: goal.ID, updates: { ValorAtual: novoValor, Status: status } })
+        .then(res => {
+          state.data = res.data;
+          renderAll();
+          showToast(`${formatBRL(amount)} somados à meta "${goal.Titulo}"!`, 'success');
+        })
+        .catch(err => showToast('Erro: ' + err.message, 'error'));
     }
 
     // 3. AGENDA
@@ -1753,8 +2082,13 @@
         .catch(err => showToast('Erro: ' + err.message, 'error'));
     }
 
-    // ==================== MODAL DE CRIAÇÃO DINÂMICA ====================
+    // ==================== MODAL DE CRIAÇÃO E EDIÇÃO DINÂMICA ====================
     function openCreateModal() {
+      state.editingRecord = null;
+      document.getElementById('modal-title').textContent = 'Adicionar ao AXIS';
+      document.getElementById('modal-type-bar').classList.remove('hidden');
+      document.getElementById('btn-submit-form').textContent = 'Salvar no AXIS';
+
       const mapTabToModal = {
         dashboard: 'Financas',
         financas: 'Financas',
@@ -1774,7 +2108,40 @@
       document.getElementById('create-modal').classList.remove('hidden');
     }
 
+    function openEditFinanceModal(id) {
+      const item = state.data.Financas.find(f => String(f.ID) === String(id));
+      if (!item) return;
+
+      state.editingRecord = { aba: 'Financas', id: item.ID };
+      document.getElementById('modal-title').textContent = 'Editar Lançamento / Fatura';
+      document.getElementById('modal-type-bar').classList.add('hidden');
+      document.getElementById('btn-submit-form').textContent = 'Salvar alterações';
+
+      setModalType('Financas');
+
+      const espacoVal = item.Espaco || 'Camille';
+      const radio = document.querySelector(`input[name="Espaco"][value="${espacoVal}"]`);
+      if (radio) radio.checked = true;
+
+      const form = document.getElementById('dynamic-form');
+      if (form.Tipo) {
+        form.Tipo.value = item.Tipo || 'Fixo';
+        toggleFinanceTypeUI(form.Tipo.value);
+      }
+      if (form.Valor) form.Valor.value = item.Valor ?? '';
+      if (form.Descricao) form.Descricao.value = item.Descricao || '';
+      if (form.Data) form.Data.value = item.Data || '';
+      if (form.Categoria) form.Categoria.value = item.Categoria || '';
+      if (form.Status) form.Status.value = item.Status || 'Pendente';
+      if (form.QuemPagou) form.QuemPagou.value = item.QuemPagou || 'Camille';
+      if (form.Divisao) form.Divisao.value = item.Divisao || 'Individual';
+      if (form.ProjetoID) form.ProjetoID.value = item.ProjetoID || '';
+
+      document.getElementById('create-modal').classList.remove('hidden');
+    }
+
     function closeCreateModal() {
+      state.editingRecord = null;
       document.getElementById('create-modal').classList.add('hidden');
     }
 
@@ -1841,7 +2208,7 @@
               <label class="${labelClass}">Tipo</label>
               <select name="Tipo" onchange="toggleFinanceTypeUI(this.value)" class="${inputClass}">
                 <option value="Fixo">Conta Fixa</option>
-                <option value="Unico">Gasto Único / Parcela</option>
+                <option value="Unico">Fatura / Gasto Único</option>
                 <option value="Assinatura">Assinatura</option>
                 <option value="Entrada">Entrada / Recebimento</option>
               </select>
@@ -1853,7 +2220,7 @@
           </div>
           <div>
             <label class="${labelClass}">Descrição</label>
-            <input type="text" name="Descricao" required placeholder="Ex: Salário 1ª Quinzena, Extra, Cartão..." class="${inputClass}">
+            <input type="text" name="Descricao" required placeholder="Ex: Fatura Nubank, Salário, Mercado..." class="${inputClass}">
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
@@ -1862,7 +2229,7 @@
             </div>
             <div>
               <label class="${labelClass}">Categoria</label>
-              <input type="text" name="Categoria" placeholder="Ex: Salário, Extra, Casa, Lazer" class="${inputClass}">
+              <input type="text" name="Categoria" placeholder="Ex: Cartão, Salário, Casa, Lazer" class="${inputClass}">
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2">
@@ -1981,7 +2348,7 @@
         fieldsContainer.innerHTML = `
           <div>
             <label class="${labelClass}">Título da Meta</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Reserva de emergência, Ler 12 livros" class="${inputClass}">
+            <input type="text" name="Titulo" required placeholder="Ex: Caixinha Nubank, Reserva de emergência" class="${inputClass}">
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
@@ -2031,8 +2398,9 @@
     function handleFormSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-form');
+      const isEditing = Boolean(state.editingRecord);
       btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      btn.textContent = isEditing ? 'Atualizando...' : 'Salvando...';
 
       const formData = new FormData(e.target);
       const payload = {};
@@ -2044,27 +2412,52 @@
         payload.Espaco = 'Compartilhado';
       }
 
-      if (state.modalType === 'Financas' && payload.Status === 'Pago') {
-        payload.DataPagamento = getLocalTodayStr();
+      if (state.modalType === 'Financas') {
+        if (payload.Status === 'Pago') {
+          payload.DataPagamento = getLocalTodayStr();
+        } else {
+          payload.DataPagamento = '';
+        }
       }
 
-      callAxisApi('addRecord', { aba: state.modalType, payload })
-        .then(res => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar no AXIS';
-          state.data = res.data;
-          if (state.modalType === 'Financas' && payload.Data && payload.Data.length >= 7) {
-            state.selectedFinanceMonth = payload.Data.slice(0, 7);
-          }
-          closeCreateModal();
-          renderAll();
-          showToast('Adicionado ao AXIS!', 'success');
-        })
-        .catch(err => {
-          btn.disabled = false;
-          btn.textContent = 'Salvar no AXIS';
-          showToast('Erro ao salvar: ' + err.message, 'error');
-        });
+      if (isEditing) {
+        const { aba, id } = state.editingRecord;
+        callAxisApi('updateRecord', { aba, id, updates: payload })
+          .then(res => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar alterações';
+            state.data = res.data;
+            if (aba === 'Financas' && payload.Data && payload.Data.length >= 7) {
+              state.selectedFinanceMonth = payload.Data.slice(0, 7);
+            }
+            closeCreateModal();
+            renderAll();
+            showToast('Lançamento atualizado!', 'success');
+          })
+          .catch(err => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar alterações';
+            showToast('Erro ao atualizar: ' + err.message, 'error');
+          });
+      } else {
+        callAxisApi('addRecord', { aba: state.modalType, payload })
+          .then(res => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar no AXIS';
+            state.data = res.data;
+            if (state.modalType === 'Financas' && payload.Data && payload.Data.length >= 7) {
+              state.selectedFinanceMonth = payload.Data.slice(0, 7);
+            }
+            closeCreateModal();
+            renderAll();
+            showToast('Adicionado ao AXIS!', 'success');
+          })
+          .catch(err => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar no AXIS';
+            showToast('Erro ao salvar: ' + err.message, 'error');
+          });
+      }
     }
 
     // ==================== HELPERS VISUAIS E DE DATA ====================
