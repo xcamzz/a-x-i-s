@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AXIS" />
   <title>AXIS • Camille & Larissa</title>
   <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/1RCysVG5jB6v1_UO1RxJjwzrtg90a2Aa6" />
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1RCysVG5jB6v1_UO1RxJjwzrtg90a2Aa6" />
 
-  <!-- Fontes modernas -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS, FontAwesome & Chart.js -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -43,43 +45,25 @@
   </script>
 
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
       background-color: #080C14;
       color: #F1F5F9;
       font-family: 'Inter', sans-serif;
       overscroll-behavior-y: contain;
     }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1F2B40;
-      border-radius: 9999px;
-    }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1F2B40; border-radius: 9999px; }
     input[type="date"]::-webkit-calendar-picker-indicator,
-    input[type="time"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-      opacity: 0.7;
-    }
+    input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.7; }
     .glass-bar {
-      background: rgba(15, 22, 35, 0.86);
+      background: rgba(15, 22, 35, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
-    .slide-up {
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .slide-up { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes slideUp {
       from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -98,13 +82,13 @@
       </div>
       <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#151E2E] border border-[#1F2B40] text-xs font-medium text-slate-300">
         <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-        AXIS • ARCHITECTURE 1.1
+        AXIS • ARCHITECTURE 2.1
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white mt-5">
         Your life,<br><span class="bg-gradient-to-r from-sky-400 via-violet-400 to-rose-400 bg-clip-text text-transparent">aligned.</span>
       </h1>
       <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-        Escolha seu perfil para personalizar os lançamentos rápidos. Tudo continua visível e integrado para vocês duas.
+        Controle de gastos em tempo real, faturas dinâmicas e copiloto de metas financeiras para vocês duas.
       </p>
     </div>
 
@@ -113,9 +97,7 @@
 
       <button onclick="selectUser('Camille')" class="w-full group p-4 rounded-2xl bg-[#0F1623] hover:bg-[#151E2E] border border-[#1F2B40] hover:border-sky-400/50 transition-all flex items-center justify-between text-left">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-display font-bold text-lg">
-            C
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 font-display font-bold text-lg">C</div>
           <div>
             <div class="font-display font-bold text-base text-white group-hover:text-sky-300 transition-colors">Camille</div>
             <div class="text-xs text-slate-400">Espaço individual + visão do casal</div>
@@ -126,9 +108,7 @@
 
       <button onclick="selectUser('Larissa')" class="w-full group p-4 rounded-2xl bg-[#0F1623] hover:bg-[#151E2E] border border-[#1F2B40] hover:border-rose-400/50 transition-all flex items-center justify-between text-left">
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 font-display font-bold text-lg">
-            L
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 font-display font-bold text-lg">L</div>
           <div>
             <div class="font-display font-bold text-base text-white group-hover:text-rose-300 transition-colors">Larissa</div>
             <div class="text-xs text-slate-400">Espaço individual + visão do casal</div>
@@ -179,9 +159,7 @@
 
       <!-- FILTRO GLOBAL DE ESPAÇO -->
       <div class="grid grid-cols-4 gap-1.5 mt-3 p-1 rounded-xl bg-[#080C14]/90 border border-[#1F2B40]">
-        <button onclick="setGlobalFilter('Tudo')" data-filter="Tudo" class="filter-btn py-1.5 rounded-lg text-[11px] font-semibold transition-all">
-          Tudo
-        </button>
+        <button onclick="setGlobalFilter('Tudo')" data-filter="Tudo" class="filter-btn py-1.5 rounded-lg text-[11px] font-semibold transition-all">Tudo</button>
         <button onclick="setGlobalFilter('Camille')" data-filter="Camille" class="filter-btn py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center justify-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Camille
         </button>
@@ -207,34 +185,40 @@
 
       <!-- ==================== 1. DASHBOARD (INÍCIO) ==================== -->
       <section id="tab-dashboard" class="tab-section space-y-4">
-        <!-- Card Resumo Financeiro com Seletor de Mês -->
         <div class="rounded-2xl bg-gradient-to-br from-[#151E2E] via-[#111827] to-[#0F1623] border border-[#1F2B40] p-4 shadow-lg">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-slate-400">Saldo Previsto</span>
+            <div>
+              <span class="text-xs font-medium text-slate-400 block">Saldo Livre Previsto</span>
+              <div id="dash-balance" class="font-display font-extrabold text-2xl text-white mt-0.5">R$ 0,00</div>
+            </div>
             <div class="flex items-center gap-1 bg-[#080C14] border border-[#1F2B40] rounded-xl p-0.5">
               <button onclick="changeFinanceMonth(-1)" aria-label="Mês anterior" class="w-7 h-7 rounded-lg hover:bg-[#151E2E] text-slate-400 hover:text-white flex items-center justify-center">
                 <i class="fa-solid fa-chevron-left text-[10px]"></i>
               </button>
-              <span id="dash-month-label" class="text-[11px] font-semibold px-2 text-slate-200 capitalize min-w-[115px] text-center"></span>
+              <span id="dash-month-label" class="text-[11px] font-semibold px-2 text-slate-200 capitalize min-w-[105px] text-center"></span>
               <button onclick="changeFinanceMonth(1)" aria-label="Próximo mês" class="w-7 h-7 rounded-lg hover:bg-[#151E2E] text-slate-400 hover:text-white flex items-center justify-center">
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
               </button>
             </div>
           </div>
-          <div id="dash-balance" class="font-display font-extrabold text-2xl text-white mt-1.5">R$ 0,00</div>
 
-          <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-[#1F2B40]/80">
+          <div id="dash-daily-pace" class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#080C14]/70 border border-[#1F2B40]/80 flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Ritmo livre seguro p/ dia:</span>
+            <span id="dash-daily-pace-val" class="font-display font-bold text-sky-300">R$ 0,00/dia</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3.5 border-t border-[#1F2B40]/80">
             <div>
               <div class="text-[10px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-arrow-trend-up text-emerald-400"></i> A Receber
+                <i class="fa-solid fa-arrow-trend-up text-emerald-400"></i> Entradas
               </div>
               <div id="dash-income" class="text-xs font-bold text-emerald-400 mt-0.5">R$ 0,00</div>
             </div>
             <div>
               <div class="text-[10px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-file-invoice-dollar text-rose-400"></i> Total Dívidas
+                <i class="fa-solid fa-bag-shopping text-sky-400"></i> Dia a Dia
               </div>
-              <div id="dash-total-debts" class="text-xs font-bold text-slate-200 mt-0.5">R$ 0,00</div>
+              <div id="dash-daily-spent" class="text-xs font-bold text-sky-300 mt-0.5">R$ 0,00</div>
             </div>
             <div>
               <div class="text-[10px] text-slate-400 flex items-center gap-1">
@@ -243,16 +227,38 @@
               <div id="dash-pending-amount" class="text-xs font-bold text-amber-400 mt-0.5">R$ 0,00</div>
             </div>
           </div>
+
+          <!-- Barra de Gasto Rápido no Início -->
+          <div class="mt-3.5 pt-3 border-t border-[#1F2B40]/60 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                <i class="fa-solid fa-bolt text-amber-400"></i> Abastecer gasto agora (1 toque):
+              </span>
+              <button onclick="switchTab('financas')" class="text-[10px] text-violet-300 hover:underline">Ver extrato</button>
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto pb-0.5" id="dash-quick-cats"></div>
+          </div>
         </div>
 
-        <!-- Contas Pendentes do Mês Selecionado -->
+        <!-- Metas & Copiloto 2027 -->
+        <div class="rounded-2xl bg-[#0F1623] border border-[#1F2B40] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-flag-checkered text-emerald-400"></i> Metas & Copiloto
+            </h2>
+            <button onclick="switchTab('planos', 'metas')" class="text-[11px] text-emerald-400 hover:underline">Abrir guia completo</button>
+          </div>
+          <div id="dash-goals-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Contas Pendentes -->
         <div class="rounded-2xl bg-[#0F1623] border border-[#1F2B40] p-4">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <i class="fa-solid fa-receipt text-amber-400"></i> Contas Pendentes (<span id="dash-bills-month" class="capitalize"></span>)
             </h2>
             <button onclick="switchTab('financas', 'reserva')" class="text-[11px] text-emerald-300 hover:underline flex items-center gap-1">
-              <i class="fa-solid fa-piggy-bank text-[10px]"></i> Quanto guardar?
+              <i class="fa-solid fa-piggy-bank text-[10px]"></i> Reserva
             </button>
           </div>
           <div id="dash-bills-list" class="space-y-2"></div>
@@ -290,27 +296,14 @@
           </div>
           <div id="dash-events-list" class="space-y-2"></div>
         </div>
-
-        <!-- Metas em Destaque -->
-        <div class="rounded-2xl bg-[#0F1623] border border-[#1F2B40] p-4">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-              <i class="fa-solid fa-flag-checkered text-emerald-400"></i> Metas Ativas
-            </h2>
-            <button onclick="switchTab('planos', 'metas')" class="text-[11px] text-emerald-400 hover:underline">Ver planos</button>
-          </div>
-          <div id="dash-goals-list" class="space-y-3"></div>
-        </div>
       </section>
 
       <!-- ==================== 2. FINANCEIRO ==================== -->
       <section id="tab-financas" class="tab-section hidden space-y-4">
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-display font-bold text-lg text-white">Financeiro</h2>
-              <p class="text-[11px] text-slate-400">Extrato editável, fluxo, gráficos e reserva</p>
-            </div>
+          <div>
+            <h2 class="font-display font-bold text-lg text-white">Financeiro em Tempo Real</h2>
+            <p class="text-[11px] text-slate-400">Gastos do dia a dia, contas fixas, fluxo e reserva</p>
           </div>
           <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#0F1623] border border-[#1F2B40]">
             <button onclick="setFinanceSubtab('lista')" id="subtab-fin-lista" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all justify-center">Extrato</button>
@@ -324,6 +317,17 @@
               <i class="fa-solid fa-piggy-bank text-[10px]"></i> Reserva
             </button>
           </div>
+        </div>
+
+        <!-- Barra de Gasto Rápido por Categoria -->
+        <div class="rounded-2xl bg-[#0F1623] border border-[#1F2B40] p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt text-amber-400"></i> Lançar gasto agora (1 toque)
+            </span>
+            <span class="text-[10px] text-slate-500">Abate na hora</span>
+          </div>
+          <div id="quick-categories-bar" class="flex gap-2 overflow-x-auto pb-1"></div>
         </div>
 
         <!-- Navegador de Mês -->
@@ -346,22 +350,22 @@
         <div class="rounded-2xl bg-gradient-to-br from-[#151E2E] to-[#0F1623] border border-[#1F2B40] p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[11px] text-slate-400">Saldo Previsto (Receitas - Dívidas)</span>
+              <span class="text-[11px] text-slate-400">Saldo Livre Previsto</span>
               <div id="fin-total-balance" class="font-display font-extrabold text-xl text-white mt-0.5">R$ 0,00</div>
             </div>
             <div class="text-right">
-              <span class="text-[10px] text-slate-400 block">A Receber</span>
+              <span class="text-[10px] text-slate-400 block">Entradas</span>
               <span id="fin-total-in" class="font-display font-bold text-sm text-emerald-400">R$ 0,00</span>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#1F2B40]/80">
             <div class="p-2 rounded-xl bg-[#080C14]/60 border border-[#1F2B40]/60">
-              <span class="text-[10px] text-slate-400 block">Dívidas do Mês</span>
-              <div id="fin-total-out" class="font-display font-bold text-xs text-slate-100 mt-0.5">R$ 0,00</div>
+              <span class="text-[10px] text-slate-400 block">Dia a Dia</span>
+              <div id="fin-total-daily" class="font-display font-bold text-xs text-sky-300 mt-0.5">R$ 0,00</div>
             </div>
             <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/25">
-              <span class="text-[10px] text-amber-300/90 block">Falta Pagar</span>
+              <span class="text-[10px] text-amber-300/90 block">A Pagar</span>
               <div id="fin-total-pending" class="font-display font-bold text-xs text-amber-400 mt-0.5">R$ 0,00</div>
             </div>
             <div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
@@ -371,41 +375,36 @@
           </div>
         </div>
 
-        <!-- SUB-ABA 1: EXTRATO / LISTA -->
+        <!-- SUB-ABA 1: EXTRATO -->
         <div id="view-fin-lista" class="space-y-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-xs text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="fin-search-input" oninput="renderFinancas()" placeholder="Buscar gasto ou categoria (ex: iFood, Nubank, Uber)..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#0F1623] border border-[#1F2B40] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-400" />
+          </div>
+
           <div class="flex gap-1.5 overflow-x-auto pb-1">
             <button onclick="setFinanceTypeFilter('Todos')" data-fintype="Todos" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Todos</button>
+            <button onclick="setFinanceTypeFilter('Unico')" data-fintype="Unico" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Dia a Dia / Faturas</button>
             <button onclick="setFinanceTypeFilter('Pendentes')" data-fintype="Pendentes" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Em Aberto</button>
             <button onclick="setFinanceTypeFilter('Pagos')" data-fintype="Pagos" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Pagos</button>
             <button onclick="setFinanceTypeFilter('Entrada')" data-fintype="Entrada" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Entradas</button>
             <button onclick="setFinanceTypeFilter('Fixo')" data-fintype="Fixo" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Fixos</button>
             <button onclick="setFinanceTypeFilter('Assinatura')" data-fintype="Assinatura" class="fintype-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition-all whitespace-nowrap">Assinaturas</button>
           </div>
-
           <div id="finance-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- SUB-ABA 2: FLUXO DE CAIXA DIÁRIO & QUINZENAL -->
+        <!-- SUB-ABA 2: FLUXO DE CAIXA -->
         <div id="view-fin-fluxo" class="hidden space-y-4">
-          <!-- Resumo por Quinzena -->
           <div class="grid grid-cols-2 gap-2.5">
             <div class="p-3 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-200">1ª Quinzena</span>
                 <span class="text-[9px] text-slate-500">Dias 01 a 15</span>
               </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-400">Entra:</span>
-                <span id="q1-in" class="font-semibold text-emerald-400">R$ 0,00</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-400">Vence:</span>
-                <span id="q1-out" class="font-semibold text-rose-400">R$ 0,00</span>
-              </div>
-              <div class="pt-1.5 border-t border-[#1F2B40] flex justify-between text-xs font-bold">
-                <span class="text-slate-300">Saldo:</span>
-                <span id="q1-bal" class="text-white">R$ 0,00</span>
-              </div>
+              <div class="flex justify-between text-[11px]"><span class="text-slate-400">Entra:</span><span id="q1-in" class="font-semibold text-emerald-400">R$ 0,00</span></div>
+              <div class="flex justify-between text-[11px]"><span class="text-slate-400">Sai:</span><span id="q1-out" class="font-semibold text-rose-400">R$ 0,00</span></div>
+              <div class="pt-1.5 border-t border-[#1F2B40] flex justify-between text-xs font-bold"><span class="text-slate-300">Saldo:</span><span id="q1-bal" class="text-white">R$ 0,00</span></div>
             </div>
 
             <div class="p-3 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-1.5">
@@ -413,22 +412,12 @@
                 <span class="text-[11px] font-bold text-slate-200">2ª Quinzena</span>
                 <span class="text-[9px] text-slate-500">Dias 16 a 31</span>
               </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-400">Entra:</span>
-                <span id="q2-in" class="font-semibold text-emerald-400">R$ 0,00</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-400">Vence:</span>
-                <span id="q2-out" class="font-semibold text-rose-400">R$ 0,00</span>
-              </div>
-              <div class="pt-1.5 border-t border-[#1F2B40] flex justify-between text-xs font-bold">
-                <span class="text-slate-300">Saldo:</span>
-                <span id="q2-bal" class="text-white">R$ 0,00</span>
-              </div>
+              <div class="flex justify-between text-[11px]"><span class="text-slate-400">Entra:</span><span id="q2-in" class="font-semibold text-emerald-400">R$ 0,00</span></div>
+              <div class="flex justify-between text-[11px]"><span class="text-slate-400">Sai:</span><span id="q2-out" class="font-semibold text-rose-400">R$ 0,00</span></div>
+              <div class="pt-1.5 border-t border-[#1F2B40] flex justify-between text-xs font-bold"><span class="text-slate-300">Saldo:</span><span id="q2-bal" class="text-white">R$ 0,00</span></div>
             </div>
           </div>
 
-          <!-- Modo de Simulação do Fluxo -->
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0F1623] border border-[#1F2B40]">
             <span class="text-[11px] text-slate-400">Considerar no saldo:</span>
             <div class="flex p-0.5 rounded-lg bg-[#080C14] border border-[#1F2B40]">
@@ -436,8 +425,6 @@
               <button onclick="setFlowMode('realizado')" id="btn-flow-realizado" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all">Só Já Recebido</button>
             </div>
           </div>
-
-          <!-- Linha do Tempo Dia a Dia -->
           <div id="cashflow-timeline" class="space-y-2.5"></div>
         </div>
 
@@ -448,9 +435,7 @@
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Entradas vs. Saídas</h3>
               <span class="text-[10px] text-slate-400">Fluxo do mês</span>
             </div>
-            <div class="h-48 relative">
-              <canvas id="chart-flow"></canvas>
-            </div>
+            <div class="h-48 relative"><canvas id="chart-flow"></canvas></div>
           </div>
 
           <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
@@ -459,9 +444,7 @@
               <span class="text-[10px] text-slate-400">Onde foi o dinheiro</span>
             </div>
             <div id="chart-category-wrapper" class="space-y-3">
-              <div class="h-48 relative">
-                <canvas id="chart-categories"></canvas>
-              </div>
+              <div class="h-48 relative"><canvas id="chart-categories"></canvas></div>
               <div id="category-breakdown-list" class="space-y-2 pt-2 border-t border-[#1F2B40]/80"></div>
             </div>
             <div id="chart-category-empty" class="hidden py-8 text-center text-xs text-slate-500">
@@ -470,18 +453,15 @@
           </div>
         </div>
 
-        <!-- SUB-ABA 4: RESERVA & ECONOMIA INTELIGENTE -->
+        <!-- SUB-ABA 4: RESERVA -->
         <div id="view-fin-reserva" class="hidden space-y-4">
-          <!-- Card Principal: Capacidade Real de Aporte -->
           <div class="rounded-2xl bg-gradient-to-br from-emerald-950/50 via-[#0F1623] to-[#151E2E] border border-emerald-500/30 p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30">
-                  <i class="fa-solid fa-shield-halved"></i> Aporte Seguro Recomendado
-                </span>
-                <div id="res-safe-amount" class="font-display font-extrabold text-2xl text-white mt-2">R$ 0,00</div>
-                <p id="res-safe-desc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
-              </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                <i class="fa-solid fa-shield-halved"></i> Aporte Seguro Recomendado
+              </span>
+              <div id="res-safe-amount" class="font-display font-extrabold text-2xl text-white mt-2">R$ 0,00</div>
+              <p id="res-safe-desc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[#1F2B40]/80 text-xs">
@@ -501,7 +481,6 @@
             </div>
           </div>
 
-          <!-- Diagnóstico de Onde Economizar -->
           <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
@@ -512,15 +491,12 @@
             <div id="res-insights-list" class="space-y-2.5"></div>
           </div>
 
-          <!-- Simulador Rápido Caixinha Nubank / Mercado Pago (100% CDI) -->
           <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-chart-line text-emerald-400"></i> Simulador Caixinha / Mercado Pago
-                </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Estimativa rendendo ~100% do CDI (líquido aprox.)</p>
-              </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-line text-emerald-400"></i> Simulador Caixinha / Mercado Pago
+              </h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Estimativa rendendo ~100% do CDI (líquido aprox.)</p>
             </div>
 
             <div class="space-y-1.5">
@@ -557,14 +533,17 @@
               <span id="sim-recurring-12m" class="font-display font-bold text-white">R$ 0,00</span>
             </div>
 
-            <button onclick="sendReserveToGoal()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-all flex items-center justify-center gap-2">
-              <i class="fa-solid fa-bullseye"></i> Somar esse valor em uma Meta
-            </button>
+            <div class="space-y-2">
+              <select id="reserve-target-goal" class="w-full px-3 py-2 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-xs text-slate-200 focus:outline-none"></select>
+              <button onclick="sendReserveToGoal()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bullseye"></i> Registrar depósito nessa Meta
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 3. AGENDA / CALENDÁRIO ==================== -->
+      <!-- ==================== 3. AGENDA ==================== -->
       <section id="tab-agenda" class="tab-section hidden space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -575,11 +554,10 @@
             Mostrar passados
           </button>
         </div>
-
         <div id="agenda-list" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== 4. ROTINA (TAREFAS + HÁBITOS) ==================== -->
+      <!-- ==================== 4. ROTINA ==================== -->
       <section id="tab-rotina" class="tab-section hidden space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="font-display font-bold text-lg text-white">Rotina & Foco</h2>
@@ -592,9 +570,7 @@
         <div id="view-tarefas" class="space-y-3">
           <div class="flex items-center gap-2">
             <input type="date" id="task-date-filter" onchange="renderAll()" class="flex-1 px-3 py-2 rounded-xl bg-[#0F1623] border border-[#1F2B40] text-xs text-slate-200 focus:outline-none" />
-            <button onclick="clearTaskDateFilter()" class="px-3 py-2 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-xs text-slate-300 hover:text-white">
-              Todas
-            </button>
+            <button onclick="clearTaskDateFilter()" class="px-3 py-2 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-xs text-slate-300 hover:text-white">Todas</button>
           </div>
           <div id="tasks-list" class="space-y-2.5"></div>
         </div>
@@ -604,18 +580,32 @@
         </div>
       </section>
 
-      <!-- ==================== 5. PLANOS (METAS + PROJETOS) ==================== -->
+      <!-- ==================== 5. PLANOS (COPILOTO DE METAS + PROJETOS) ==================== -->
       <section id="tab-planos" class="tab-section hidden space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-display font-bold text-lg text-white">Metas & Projetos</h2>
+          <div>
+            <h2 class="font-display font-bold text-lg text-white">Metas & Projetos</h2>
+            <p class="text-[11px] text-slate-400">Copiloto de depósitos e planejamento</p>
+          </div>
           <div class="flex p-1 rounded-xl bg-[#0F1623] border border-[#1F2B40]">
             <button onclick="setPlanosSubtab('metas')" id="subtab-metas" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all">Metas</button>
             <button onclick="setPlanosSubtab('projetos')" id="subtab-projetos" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all">Projetos</button>
           </div>
         </div>
 
-        <div id="view-metas" class="space-y-3">
-          <div id="goals-list" class="space-y-3"></div>
+        <div id="view-metas" class="space-y-3.5">
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-violet-950/50 via-[#0F1623] to-emerald-950/40 border border-violet-500/30 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-compass text-emerald-400"></i> Criar Plano de Reserva 2027
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Ex: Juntar R$ 10.000 até Julho/2027 com guia adaptativo</p>
+            </div>
+            <button onclick="openNewGoalPreset()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-bold text-emerald-300 shrink-0 transition-all">
+              + Meta 2027
+            </button>
+          </div>
+          <div id="goals-list" class="space-y-4"></div>
         </div>
 
         <div id="view-projetos" class="hidden space-y-3">
@@ -626,7 +616,7 @@
     </main>
 
     <!-- BOTÃO FLUTUANTE (+) -->
-    <button onclick="openCreateModal()" aria-label="Novo registro" class="fixed bottom-20 right-4 z-30 w-13 h-13 px-4 py-3.5 rounded-2xl bg-gradient-to-tr from-sky-500 via-violet-500 to-rose-500 text-white shadow-xl shadow-violet-950/50 flex items-center gap-2 font-display font-bold text-sm active:scale-95 transition-transform">
+    <button onclick="openCreateModal()" aria-label="Novo registro" class="fixed bottom-20 right-4 z-30 px-4 py-3.5 rounded-2xl bg-gradient-to-tr from-sky-500 via-violet-500 to-rose-500 text-white shadow-xl shadow-violet-950/50 flex items-center gap-2 font-display font-bold text-sm active:scale-95 transition-transform">
       <i class="fa-solid fa-plus text-base"></i>
       <span>Novo</span>
     </button>
@@ -635,24 +625,19 @@
     <nav class="fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-[#1F2B40] max-w-lg mx-auto">
       <div class="grid grid-cols-5 py-2 px-1">
         <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 transition-colors">
-          <i class="fa-solid fa-layer-group text-base"></i>
-          <span class="text-[10px] font-medium">Início</span>
+          <i class="fa-solid fa-layer-group text-base"></i><span class="text-[10px] font-medium">Início</span>
         </button>
         <button onclick="switchTab('financas')" data-nav="financas" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 transition-colors">
-          <i class="fa-solid fa-wallet text-base"></i>
-          <span class="text-[10px] font-medium">Finanças</span>
+          <i class="fa-solid fa-wallet text-base"></i><span class="text-[10px] font-medium">Finanças</span>
         </button>
         <button onclick="switchTab('agenda')" data-nav="agenda" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 transition-colors">
-          <i class="fa-regular fa-calendar-days text-base"></i>
-          <span class="text-[10px] font-medium">Agenda</span>
+          <i class="fa-regular fa-calendar-days text-base"></i><span class="text-[10px] font-medium">Agenda</span>
         </button>
         <button onclick="switchTab('rotina')" data-nav="rotina" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 transition-colors">
-          <i class="fa-solid fa-check-double text-base"></i>
-          <span class="text-[10px] font-medium">Rotina</span>
+          <i class="fa-solid fa-check-double text-base"></i><span class="text-[10px] font-medium">Rotina</span>
         </button>
         <button onclick="switchTab('planos')" data-nav="planos" class="nav-btn flex flex-col items-center gap-1 py-1 text-slate-400 transition-colors">
-          <i class="fa-solid fa-rocket text-base"></i>
-          <span class="text-[10px] font-medium">Planos</span>
+          <i class="fa-solid fa-rocket text-base"></i><span class="text-[10px] font-medium">Planos</span>
         </button>
       </div>
     </nav>
@@ -668,7 +653,6 @@
         </button>
       </div>
 
-      <!-- Seletor de Módulo dentro do Modal -->
       <div id="modal-type-bar" class="flex gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-[#1F2B40]">
         <button onclick="setModalType('Financas')" data-mtype="Financas" class="mtype-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">Finança</button>
         <button onclick="setModalType('Tarefas')" data-mtype="Tarefas" class="mtype-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">Tarefa</button>
@@ -679,32 +663,24 @@
       </div>
 
       <form id="dynamic-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
-        <!-- Seletor Universal de Espaço -->
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Espaço</label>
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="Espaco" value="Camille" class="peer sr-only">
-              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-sky-400 peer-checked:bg-sky-500/15 peer-checked:text-sky-300 text-xs font-semibold text-slate-300 transition-all">
-                Camille
-              </div>
+              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-sky-400 peer-checked:bg-sky-500/15 peer-checked:text-sky-300 text-xs font-semibold text-slate-300 transition-all">Camille</div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="Espaco" value="Larissa" class="peer sr-only">
-              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-rose-400 peer-checked:bg-rose-500/15 peer-checked:text-rose-300 text-xs font-semibold text-slate-300 transition-all">
-                Larissa
-              </div>
+              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-rose-400 peer-checked:bg-rose-500/15 peer-checked:text-rose-300 text-xs font-semibold text-slate-300 transition-all">Larissa</div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="Espaco" value="Compartilhado" class="peer sr-only">
-              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-violet-400 peer-checked:bg-violet-500/15 peer-checked:text-violet-300 text-xs font-semibold text-slate-300 transition-all">
-                Casal
-              </div>
+              <div class="py-2 text-center rounded-xl bg-[#151E2E] border border-[#1F2B40] peer-checked:border-violet-400 peer-checked:bg-violet-500/15 peer-checked:text-violet-300 text-xs font-semibold text-slate-300 transition-all">Casal</div>
             </label>
           </div>
         </div>
 
-        <!-- Campos dinâmicos renderizados via JS -->
         <div id="modal-fields" class="space-y-3"></div>
 
         <button type="submit" id="btn-submit-form" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 via-violet-500 to-rose-500 text-white font-display font-bold text-sm shadow-lg hover:opacity-95 transition-opacity mt-2">
@@ -723,6 +699,22 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyaudyqUKIaLTDxwPI7Jlvn3KKOkvNW9HziegPq8TLc6e588w7cO-LteT-nT75G4zlMXQ/exec";
 
+    // Categorias padrão de mercado (Nubank / Organizze / Mobills)
+    const STANDARD_CATEGORIES = [
+      { name: 'Alimentação', icon: 'fa-utensils', color: 'text-amber-400', placeholder: 'Ex: iFood jantar, açaí, restaurante...' },
+      { name: 'Mercado', icon: 'fa-cart-shopping', color: 'text-emerald-400', placeholder: 'Ex: Supermercado, padaria, feira...' },
+      { name: 'Transporte', icon: 'fa-car', color: 'text-sky-400', placeholder: 'Ex: Uber, gasolina, estacionamento...' },
+      { name: 'Compras', icon: 'fa-bag-shopping', color: 'text-pink-400', placeholder: 'Ex: Roupas, Shopee, presente...' },
+      { name: 'Lazer', icon: 'fa-ticket', color: 'text-violet-400', placeholder: 'Ex: Cinema, passeio, jogo...' },
+      { name: 'Saúde', icon: 'fa-heart-pulse', color: 'text-rose-400', placeholder: 'Ex: Farmácia, consulta, academia...' },
+      { name: 'Casa', icon: 'fa-house', color: 'text-orange-400', placeholder: 'Ex: Energia, internet, gás...' },
+      { name: 'Cartão', icon: 'fa-credit-card', color: 'text-indigo-400', placeholder: 'Ex: Fatura Nubank, Inter...' },
+      { name: 'Assinaturas', icon: 'fa-repeat', color: 'text-cyan-400', placeholder: 'Ex: Netflix, Spotify, iCloud...' },
+      { name: 'Educação', icon: 'fa-graduation-cap', color: 'text-teal-400', placeholder: 'Ex: Curso, livro, material...' },
+      { name: 'Outros', icon: 'fa-tag', color: 'text-slate-300', placeholder: 'Ex: Taxa, imprevisto...' },
+      { name: 'Renda / Salário', icon: 'fa-money-bill-trend-up', color: 'text-emerald-300', placeholder: 'Ex: Salário, freela pousada, extra...' }
+    ];
+
     async function callAxisApi(action, params = {}) {
       const response = await fetch(API_URL, {
         method: "POST",
@@ -734,7 +726,6 @@
       return json.result;
     }
 
-    // ==================== ESTADO GLOBAL ====================
     let flowChartInstance = null;
     let categoryChartInstance = null;
 
@@ -750,40 +741,29 @@
       financeTypeFilter: 'Todos',
       showPastEvents: false,
       modalType: 'Financas',
-      editingRecord: null, // { aba, id } quando estiver editando
-      data: {
-        Financas: [],
-        Agenda: [],
-        Tarefas: [],
-        Habitos: [],
-        Metas: [],
-        Projetos: []
-      }
+      editingRecord: null,
+      goalCadenceMap: {},
+      data: { Financas: [], Agenda: [], Tarefas: [], Habitos: [], Metas: [], Projetos: [] }
     };
 
-    // ==================== INICIALIZAÇÃO ====================
     document.addEventListener('DOMContentLoaded', () => {
       callAxisApi('getLogoBase64').then(dataUrl => {
         if (dataUrl) {
           document.querySelectorAll('.axis-logo-img').forEach(img => img.src = dataUrl);
           document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(link => link.href = dataUrl);
         }
-      });
+      }).catch(() => {});
 
       const today = getLocalTodayStr();
       state.selectedFinanceMonth = today.slice(0, 7);
       document.getElementById('task-date-filter').value = today;
-
-      const dateObj = new Date();
-      document.getElementById('header-date').textContent = dateObj.toLocaleDateString('pt-BR', {
+      document.getElementById('header-date').textContent = new Date().toLocaleDateString('pt-BR', {
         weekday: 'long', day: 'numeric', month: 'short'
       });
 
-      if (!state.currentUser) {
-        document.getElementById('profile-screen').classList.remove('hidden');
-      } else {
-        bootApp();
-      }
+      renderQuickCategoriesBar();
+      if (!state.currentUser) document.getElementById('profile-screen').classList.remove('hidden');
+      else bootApp();
     });
 
     function selectUser(name) {
@@ -802,16 +782,27 @@
       document.getElementById('main-app').classList.remove('hidden');
       document.getElementById('header-greeting').textContent = `Olá, ${state.currentUser}`;
       document.getElementById('active-user-name').textContent = state.currentUser;
-
-      const dot = document.getElementById('active-user-dot');
-      dot.className = `w-2 h-2 rounded-full ${state.currentUser === 'Camille' ? 'bg-sky-400' : 'bg-rose-400'}`;
-
+      document.getElementById('active-user-dot').className = `w-2 h-2 rounded-full ${state.currentUser === 'Camille' ? 'bg-sky-400' : 'bg-rose-400'}`;
       updateFilterUI();
       updateNavUI();
       refreshData(false);
     }
 
-    // ==================== COMUNICAÇÃO COM APPS SCRIPT ====================
+    function renderQuickCategoriesBar() {
+      const expenseCats = STANDARD_CATEGORIES.filter(c => c.name !== 'Renda / Salário');
+      const pillsHtml = expenseCats.map(cat => `
+        <button onclick="openQuickExpenseModal('${cat.name}')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#151E2E] hover:bg-[#1F2B40] border border-[#1F2B40] flex items-center gap-1.5 transition-all active:scale-95">
+          <i class="fa-solid ${cat.icon} ${cat.color} text-[11px]"></i>
+          <span class="text-[11px] font-medium text-slate-200 whitespace-nowrap">${cat.name}</span>
+        </button>
+      `).join('');
+
+      const bar1 = document.getElementById('quick-categories-bar');
+      const bar2 = document.getElementById('dash-quick-cats');
+      if (bar1) bar1.innerHTML = pillsHtml;
+      if (bar2) bar2.innerHTML = pillsHtml;
+    }
+
     function refreshData(showToastMsg = false) {
       const syncIcon = document.querySelector('#btn-sync i');
       if (syncIcon) syncIcon.classList.add('fa-spin');
@@ -833,7 +824,6 @@
         });
     }
 
-    // ==================== NAVEGAÇÃO DE MESES E FILTROS ====================
     function changeFinanceMonth(delta) {
       const [yStr, mStr] = state.selectedFinanceMonth.split('-');
       const d = new Date(Number(yStr), Number(mStr) - 1 + delta, 1);
@@ -849,40 +839,24 @@
     function formatYearMonthLabel(ym) {
       if (!ym || !ym.includes('-')) return ym || '';
       const [y, m] = ym.split('-');
-      const d = new Date(Number(y), Number(m) - 1, 1);
-      return d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
     }
 
     function setFinanceSubtab(sub) {
       state.financeSubtab = sub;
-      document.getElementById('view-fin-lista').classList.toggle('hidden', sub !== 'lista');
-      document.getElementById('view-fin-fluxo').classList.toggle('hidden', sub !== 'fluxo');
-      document.getElementById('view-fin-graficos').classList.toggle('hidden', sub !== 'graficos');
-      document.getElementById('view-fin-reserva').classList.toggle('hidden', sub !== 'reserva');
-
-      const activeClass = 'py-1.5 rounded-lg text-[11px] font-semibold bg-[#151E2E] text-white flex items-center justify-center gap-1';
-      const inactiveClass = 'py-1.5 rounded-lg text-[11px] font-medium text-slate-400 flex items-center justify-center gap-1';
-
-      document.getElementById('subtab-fin-lista').className = sub === 'lista' ? activeClass : inactiveClass;
-      document.getElementById('subtab-fin-fluxo').className = sub === 'fluxo' ? activeClass : inactiveClass;
-      document.getElementById('subtab-fin-graficos').className = sub === 'graficos' ? activeClass : inactiveClass;
-      document.getElementById('subtab-fin-reserva').className = sub === 'reserva' ? activeClass : inactiveClass;
-
+      ['lista', 'fluxo', 'graficos', 'reserva'].forEach(k => {
+        document.getElementById(`view-fin-${k}`).classList.toggle('hidden', sub !== k);
+        document.getElementById(`subtab-fin-${k}`).className = sub === k
+          ? 'py-1.5 rounded-lg text-[11px] font-semibold bg-[#151E2E] text-white flex items-center justify-center gap-1'
+          : 'py-1.5 rounded-lg text-[11px] font-medium text-slate-400 flex items-center justify-center gap-1';
+      });
       if (sub === 'fluxo') renderCashflowTimeline();
       if (sub === 'graficos') renderFinanceCharts();
       if (sub === 'reserva') renderReserveTab();
     }
 
-    function setFlowMode(mode) {
-      state.flowMode = mode;
-      renderCashflowTimeline();
-    }
-
-    function setGlobalFilter(filter) {
-      state.globalFilter = filter;
-      updateFilterUI();
-      renderAll();
-    }
+    function setFlowMode(mode) { state.flowMode = mode; renderCashflowTimeline(); }
+    function setGlobalFilter(filter) { state.globalFilter = filter; updateFilterUI(); renderAll(); }
 
     function updateFilterUI() {
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -897,11 +871,9 @@
       state.activeTab = tab;
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-
       if (tab === 'rotina' && subtab) setRotinaSubtab(subtab);
       if (tab === 'planos' && subtab) setPlanosSubtab(subtab);
       if (tab === 'financas' && subtab) setFinanceSubtab(subtab);
-
       updateNavUI();
       renderAll();
     }
@@ -919,45 +891,26 @@
       state.rotinaSubtab = sub;
       document.getElementById('view-tarefas').classList.toggle('hidden', sub !== 'tarefas');
       document.getElementById('view-habitos').classList.toggle('hidden', sub !== 'habitos');
-
-      document.getElementById('subtab-tarefas').className = sub === 'tarefas'
-        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white'
-        : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
-      document.getElementById('subtab-habitos').className = sub === 'habitos'
-        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white'
-        : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
+      document.getElementById('subtab-tarefas').className = sub === 'tarefas' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white' : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
+      document.getElementById('subtab-habitos').className = sub === 'habitos' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white' : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
     }
 
     function setPlanosSubtab(sub) {
       state.planosSubtab = sub;
       document.getElementById('view-metas').classList.toggle('hidden', sub !== 'metas');
       document.getElementById('view-projetos').classList.toggle('hidden', sub !== 'projetos');
-
-      document.getElementById('subtab-metas').className = sub === 'metas'
-        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white'
-        : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
-      document.getElementById('subtab-projetos').className = sub === 'projetos'
-        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white'
-        : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
+      document.getElementById('subtab-metas').className = sub === 'metas' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white' : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
+      document.getElementById('subtab-projetos').className = sub === 'projetos' ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#151E2E] text-white' : 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400';
     }
 
-    function setFinanceTypeFilter(type) {
-      state.financeTypeFilter = type;
-      renderFinancas();
-    }
-
-    function clearTaskDateFilter() {
-      document.getElementById('task-date-filter').value = '';
-      renderTarefas();
-    }
-
+    function setFinanceTypeFilter(type) { state.financeTypeFilter = type; renderFinancas(); }
+    function clearTaskDateFilter() { document.getElementById('task-date-filter').value = ''; renderTarefas(); }
     function togglePastEvents() {
       state.showPastEvents = !state.showPastEvents;
       document.getElementById('btn-past-events').textContent = state.showPastEvents ? 'Ocultar passados' : 'Mostrar passados';
       renderAgenda();
     }
 
-    // ==================== REGRA DE VISIBILIDADE COMPARTILHADA ====================
     function isSharedItem(item) {
       const resp = (item.QuemPagou || item.Responsavel || '').trim();
       const div = (item.Divisao || '').trim();
@@ -966,28 +919,69 @@
 
     function filterBySpace(items) {
       if (state.globalFilter === 'Tudo') return items;
-
-      if (state.globalFilter === 'Compartilhado') {
-        return items.filter(item => isSharedItem(item));
-      }
-
+      if (state.globalFilter === 'Compartilhado') return items.filter(item => isSharedItem(item));
       if (state.globalFilter === 'Camille' || state.globalFilter === 'Larissa') {
         return items.filter(item => item.Espaco === state.globalFilter || isSharedItem(item));
       }
-
       return items.filter(item => item.Espaco === state.globalFilter);
     }
 
     function getEffectiveFinanceAmount(f) {
       const rawVal = Number(f.Valor) || 0;
       const isIndividualView = state.globalFilter === 'Camille' || state.globalFilter === 'Larissa';
-      if (isIndividualView && isSharedItem(f)) {
-        return rawVal / 2;
-      }
-      return rawVal;
+      return (isIndividualView && isSharedItem(f)) ? rawVal / 2 : rawVal;
     }
 
-    // ==================== RENDERIZAÇÃO GERAL ====================
+    function getCategoryMeta(catName) {
+      const clean = (catName || '').trim().toLowerCase();
+      return STANDARD_CATEGORIES.find(c => c.name.toLowerCase() === clean) || {
+        name: catName || 'Geral', icon: 'fa-tag', color: 'text-slate-400', placeholder: 'Descrição...'
+      };
+    }
+
+    // ==================== BASE DE RECEITAS & GASTOS PARA O COPILOTO ====================
+    function getBaselineMonthlyStats() {
+      const allSpaceFin = filterBySpace(state.data.Financas);
+      let refMonth = state.selectedFinanceMonth;
+      let monthItems = allSpaceFin.filter(f => (f.Data || '').startsWith(refMonth));
+
+      // Se o mês selecionado ainda não tem receitas cadastradas, busca o mês mais recente com receita
+      const hasIncomeInSelected = monthItems.some(f => f.Tipo === 'Entrada');
+      if (!hasIncomeInSelected) {
+        const monthsWithIncome = [...new Set(
+          allSpaceFin.filter(f => f.Tipo === 'Entrada' && f.Data).map(f => f.Data.slice(0, 7))
+        )].sort().reverse();
+        if (monthsWithIncome.length > 0) {
+          refMonth = monthsWithIncome[0];
+          monthItems = allSpaceFin.filter(f => (f.Data || '').startsWith(refMonth));
+        }
+      }
+
+      let entradas = 0, totalSaidas = 0, gastosVariaveis = 0;
+      const catTotals = {};
+      monthItems.forEach(f => {
+        const val = getEffectiveFinanceAmount(f);
+        if (f.Tipo === 'Entrada') {
+          entradas += val;
+        } else {
+          totalSaidas += val;
+          if (f.Tipo === 'Unico') gastosVariaveis += val;
+          const cat = (f.Categoria || '').trim() || f.Tipo || 'Outros';
+          catTotals[cat] = (catTotals[cat] || 0) + val;
+        }
+      });
+
+      const topCategory = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0] || null;
+      return {
+        refMonth,
+        entradas,
+        totalSaidas,
+        gastosVariaveis,
+        sobra: entradas - totalSaidas,
+        topCategory
+      };
+    }
+
     function renderAll() {
       setRotinaSubtab(state.rotinaSubtab);
       setPlanosSubtab(state.planosSubtab);
@@ -1001,7 +995,7 @@
       renderProjetos();
     }
 
-    // 1. DASHBOARD
+    // ==================== 1. DASHBOARD ====================
     function renderDashboard() {
       const today = getLocalTodayStr();
       const targetMonth = state.selectedFinanceMonth;
@@ -1011,7 +1005,7 @@
       document.getElementById('dash-bills-month').textContent = monthLabel.split(' ')[0];
 
       const financas = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(targetMonth));
-      let entradas = 0, totalDividas = 0, faltaPagar = 0;
+      let entradas = 0, totalDividas = 0, faltaPagar = 0, gastosDiaADia = 0;
 
       financas.forEach(f => {
         const val = getEffectiveFinanceAmount(f);
@@ -1020,18 +1014,63 @@
         } else {
           totalDividas += val;
           if (f.Status !== 'Pago') faltaPagar += val;
+          if (f.Tipo === 'Unico') gastosDiaADia += val;
         }
       });
 
       const saldo = entradas - totalDividas;
       const balEl = document.getElementById('dash-balance');
       balEl.textContent = formatBRL(saldo);
-      balEl.className = `font-display font-extrabold text-2xl mt-1.5 ${saldo < 0 ? 'text-rose-400' : 'text-white'}`;
+      balEl.className = `font-display font-extrabold text-2xl mt-0.5 ${saldo < 0 ? 'text-rose-400' : 'text-white'}`;
+
+      const now = new Date();
+      const currentYM = today.slice(0, 7);
+      let daysRemaining = 30;
+      if (targetMonth === currentYM) {
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        daysRemaining = Math.max(1, lastDay - now.getDate() + 1);
+      }
+      const dailySafe = saldo > 0 ? saldo / daysRemaining : 0;
+      const paceEl = document.getElementById('dash-daily-pace-val');
+      paceEl.textContent = saldo <= 0 ? 'R$ 0,00/dia (limite atingido)' : `${formatBRL(dailySafe)}/dia (${daysRemaining}d restantes)`;
+      paceEl.className = `font-display font-bold ${saldo <= 0 ? 'text-rose-400' : 'text-sky-300'}`;
 
       document.getElementById('dash-income').textContent = formatBRL(entradas);
-      document.getElementById('dash-total-debts').textContent = formatBRL(totalDividas);
+      document.getElementById('dash-daily-spent').textContent = formatBRL(gastosDiaADia);
       document.getElementById('dash-pending-amount').textContent = formatBRL(faltaPagar);
 
+      // Metas no Dashboard
+      const metas = filterBySpace(state.data.Metas).filter(m => m.Status !== 'Concluida').slice(0, 2);
+      const goalsContainer = document.getElementById('dash-goals-list');
+      if (!metas.length) {
+        goalsContainer.innerHTML = `<p class="text-xs text-slate-500">Nenhuma meta ativa. Crie sua meta de 2027 na aba Planos!</p>`;
+      } else {
+        goalsContainer.innerHTML = metas.map(m => {
+          const atual = Number(m.ValorAtual) || 0;
+          const alvo = Number(m.ValorAlvo) || 1;
+          const pct = Math.min(100, Math.round((atual / alvo) * 100));
+          const plan = analyzeGoalPlan(m, 'mensal');
+          return `
+            <div onclick="switchTab('planos', 'metas')" class="cursor-pointer p-2.5 rounded-xl bg-[#151E2E]/80 border border-[#1F2B40] hover:border-emerald-500/40 transition-all">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold text-white flex items-center gap-1.5">${escapeHtml(m.Titulo)} ${renderSpaceBadge(m)}</span>
+                <span class="font-bold text-emerald-400">${pct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#080C14] overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width: ${pct}%"></div>
+              </div>
+              ${plan.hasDeadline && plan.remaining > 0 ? `
+                <div class="flex items-center justify-between mt-1.5 text-[10px] text-slate-400">
+                  <span>Guia atual: <strong class="text-emerald-300">${formatBRL(plan.perPeriod)}/mês</strong></span>
+                  <span>${plan.difficultyBadge}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Contas Pendentes
       const contasPendentes = financas
         .filter(f => f.Tipo !== 'Entrada' && f.Status !== 'Pago')
         .sort((a, b) => (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99'))
@@ -1059,7 +1098,7 @@
                   <span class="${isOverdue ? 'text-rose-400 font-bold' : isToday ? 'text-amber-300 font-bold' : ''}">
                     Venc: ${formatDateBR(f.Data)} ${isOverdue ? '(Atrasada)' : isToday ? '(Hoje)' : ''}
                   </span>
-                  ${resp ? `<span>• Pagar por: <strong class="text-slate-300">${escapeHtml(resp === 'Ambas' ? 'Ambas (50/50)' : resp)}</strong></span>` : ''}
+                  ${resp ? `<span>• ${escapeHtml(resp === 'Ambas' ? 'Ambas' : resp)}</span>` : ''}
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -1067,7 +1106,7 @@
                   <span class="font-display font-bold text-xs text-slate-100 block">${formatBRL(effectiveVal)}</span>
                   ${isIndividualView && shared ? `<span class="text-[9px] text-violet-300 block">50% de ${formatBRL(f.Valor)}</span>` : ''}
                 </div>
-                <button onclick="openEditFinanceModal('${f.ID}')" title="Editar valor/data" class="w-7 h-7 rounded-lg bg-[#0F1623] hover:bg-sky-500/20 text-slate-400 hover:text-sky-300 border border-[#1F2B40] flex items-center justify-center">
+                <button onclick="openEditRecordModal('Financas', '${f.ID}')" title="Editar" class="w-7 h-7 rounded-lg bg-[#0F1623] hover:bg-sky-500/20 text-slate-400 hover:text-sky-300 border border-[#1F2B40] flex items-center justify-center">
                   <i class="fa-solid fa-pen text-[10px]"></i>
                 </button>
                 <button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition-all">
@@ -1079,97 +1118,58 @@
         }).join('');
       }
 
+      // Hábitos
       const habitos = filterBySpace(state.data.Habitos);
       const habitsContainer = document.getElementById('dash-habits-list');
-      if (!habitos.length) {
-        habitsContainer.innerHTML = `<p class="text-xs text-slate-500">Nenhum hábito cadastrado ainda.</p>`;
-      } else {
-        habitsContainer.innerHTML = habitos.map(h => {
-          const doneToday = (h.DatasConcluidas || '').split(',').includes(today);
-          return `
-            <button onclick="handleToggleHabit('${h.ID}')" class="shrink-0 px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2 ${doneToday ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-[#151E2E] border-[#1F2B40] text-slate-300'}">
-              <i class="fa-solid ${doneToday ? 'fa-circle-check text-emerald-400' : 'fa-regular fa-circle text-slate-500'} text-xs"></i>
-              <span class="text-xs font-medium whitespace-nowrap">${escapeHtml(h.Titulo)}</span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      const tarefasHoje = filterBySpace(state.data.Tarefas)
-        .filter(t => t.Status !== 'Concluida' && (!t.Data || t.Data <= today))
-        .slice(0, 5);
-
-      const tasksContainer = document.getElementById('dash-tasks-list');
-      if (!tarefasHoje.length) {
-        tasksContainer.innerHTML = `<p class="text-xs text-slate-500">Tudo limpo por hoje! Nenhuma pendência.</p>`;
-      } else {
-        tasksContainer.innerHTML = tarefasHoje.map(t => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#151E2E]/80 border border-[#1F2B40]">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <button onclick="handleCompleteTask('${t.ID}')" class="w-5 h-5 rounded-md border border-slate-600 hover:border-sky-400 flex items-center justify-center text-transparent hover:text-sky-400 transition-colors shrink-0">
-                <i class="fa-solid fa-check text-[10px]"></i>
+      habitsContainer.innerHTML = !habitos.length
+        ? `<p class="text-xs text-slate-500">Nenhum hábito cadastrado ainda.</p>`
+        : habitos.map(h => {
+            const doneToday = (h.DatasConcluidas || '').split(',').includes(today);
+            return `
+              <button onclick="handleToggleHabit('${h.ID}')" class="shrink-0 px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2 ${doneToday ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-[#151E2E] border-[#1F2B40] text-slate-300'}">
+                <i class="fa-solid ${doneToday ? 'fa-circle-check text-emerald-400' : 'fa-regular fa-circle text-slate-500'} text-xs"></i>
+                <span class="text-xs font-medium whitespace-nowrap">${escapeHtml(h.Titulo)}</span>
               </button>
-              <div class="truncate">
-                <div class="text-xs font-medium text-slate-200 truncate">${escapeHtml(t.Titulo)}</div>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  ${renderSpaceBadge(t)}
-                  ${t.Horario ? `<span class="text-[10px] text-slate-400">${escapeHtml(t.Horario)}</span>` : ''}
+            `;
+          }).join('');
+
+      // Tarefas
+      const tarefasHoje = filterBySpace(state.data.Tarefas).filter(t => t.Status !== 'Concluida' && (!t.Data || t.Data <= today)).slice(0, 5);
+      const tasksContainer = document.getElementById('dash-tasks-list');
+      tasksContainer.innerHTML = !tarefasHoje.length
+        ? `<p class="text-xs text-slate-500">Tudo limpo por hoje! Nenhuma pendência.</p>`
+        : tarefasHoje.map(t => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#151E2E]/80 border border-[#1F2B40]">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="handleToggleTask('${t.ID}', 'Pendente')" class="w-5 h-5 rounded-md border border-slate-600 hover:border-sky-400 flex items-center justify-center text-transparent hover:text-sky-400 transition-colors shrink-0">
+                  <i class="fa-solid fa-check text-[10px]"></i>
+                </button>
+                <div class="truncate">
+                  <div class="text-xs font-medium text-slate-200 truncate">${escapeHtml(t.Titulo)}</div>
+                  <div class="flex items-center gap-1.5 mt-0.5">${renderSpaceBadge(t)} ${t.Horario ? `<span class="text-[10px] text-slate-400">${escapeHtml(t.Horario)}</span>` : ''}</div>
                 </div>
               </div>
+              ${renderPriorityDot(t.Prioridade)}
             </div>
-            ${renderPriorityDot(t.Prioridade)}
-          </div>
-        `).join('');
-      }
+          `).join('');
 
-      const eventos = filterBySpace(state.data.Agenda)
-        .filter(e => (e.Data || '') >= today)
-        .sort((a, b) => `${a.Data} ${a.Horario}`.localeCompare(`${b.Data} ${b.Horario}`))
-        .slice(0, 3);
-
+      // Eventos
+      const eventos = filterBySpace(state.data.Agenda).filter(e => (e.Data || '') >= today).sort((a, b) => `${a.Data} ${a.Horario}`.localeCompare(`${b.Data} ${b.Horario}`)).slice(0, 3);
       const eventsContainer = document.getElementById('dash-events-list');
-      if (!eventos.length) {
-        eventsContainer.innerHTML = `<p class="text-xs text-slate-500">Sem compromissos futuros agendados.</p>`;
-      } else {
-        eventsContainer.innerHTML = eventos.map(e => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#151E2E]/80 border border-[#1F2B40]">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-white truncate">${escapeHtml(e.Titulo)}</div>
-              <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
-                ${renderSpaceBadge(e)}
-                <span>${formatDateBR(e.Data)} ${e.Horario ? '• ' + escapeHtml(e.Horario) : ''}</span>
+      eventsContainer.innerHTML = !eventos.length
+        ? `<p class="text-xs text-slate-500">Sem compromissos futuros agendados.</p>`
+        : eventos.map(e => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#151E2E]/80 border border-[#1F2B40]">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-white truncate">${escapeHtml(e.Titulo)}</div>
+                <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">${renderSpaceBadge(e)}<span>${formatDateBR(e.Data)} ${e.Horario ? '• ' + escapeHtml(e.Horario) : ''}</span></div>
               </div>
+              ${e.Local ? `<span class="text-[10px] text-slate-400 max-w-[90px] truncate"><i class="fa-solid fa-location-dot mr-1 text-slate-500"></i>${escapeHtml(e.Local)}</span>` : ''}
             </div>
-            ${e.Local ? `<span class="text-[10px] text-slate-400 max-w-[90px] truncate"><i class="fa-solid fa-location-dot mr-1 text-slate-500"></i>${escapeHtml(e.Local)}</span>` : ''}
-          </div>
-        `).join('');
-      }
-
-      const metas = filterBySpace(state.data.Metas).filter(m => m.Status !== 'Concluida').slice(0, 2);
-      const goalsContainer = document.getElementById('dash-goals-list');
-      if (!metas.length) {
-        goalsContainer.innerHTML = `<p class="text-xs text-slate-500">Nenhuma meta ativa no momento.</p>`;
-      } else {
-        goalsContainer.innerHTML = metas.map(m => {
-          const atual = Number(m.ValorAtual) || 0;
-          const alvo = Number(m.ValorAlvo) || 1;
-          const pct = Math.min(100, Math.round((atual / alvo) * 100));
-          return `
-            <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-medium text-slate-200 flex items-center gap-1.5">${escapeHtml(m.Titulo)} ${renderSpaceBadge(m)}</span>
-                <span class="font-bold text-emerald-400">${pct}%</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-[#151E2E] overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+          `).join('');
     }
 
-    // 2. FINANCEIRO (EXTRATO + FLUXO POR DATA + GRÁFICOS + RESERVA)
+    // ==================== 2. FINANCEIRO ====================
     function renderFinancas() {
       const today = getLocalTodayStr();
       const currentYM = today.slice(0, 7);
@@ -1187,8 +1187,8 @@
       });
 
       const monthItems = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(selectedMonth));
+      let entradas = 0, totalDividas = 0, faltaPagar = 0, jaPago = 0, gastosDiaADia = 0;
 
-      let entradas = 0, totalDividas = 0, faltaPagar = 0, jaPago = 0;
       monthItems.forEach(f => {
         const val = getEffectiveFinanceAmount(f);
         if (f.Tipo === 'Entrada') {
@@ -1197,6 +1197,7 @@
           totalDividas += val;
           if (f.Status === 'Pago') jaPago += val;
           else faltaPagar += val;
+          if (f.Tipo === 'Unico') gastosDiaADia += val;
         }
       });
 
@@ -1206,39 +1207,38 @@
       finBalEl.className = `font-display font-extrabold text-xl mt-0.5 ${saldoPrevisto < 0 ? 'text-rose-400' : 'text-white'}`;
 
       document.getElementById('fin-total-in').textContent = formatBRL(entradas);
-      document.getElementById('fin-total-out').textContent = formatBRL(totalDividas);
+      document.getElementById('fin-total-daily').textContent = formatBRL(gastosDiaADia);
       document.getElementById('fin-total-pending').textContent = formatBRL(faltaPagar);
       document.getElementById('fin-total-paid').textContent = formatBRL(jaPago);
 
-      if (state.financeSubtab === 'fluxo') {
-        renderCashflowTimeline();
-      }
-      if (state.financeSubtab === 'graficos') {
-        renderFinanceCharts();
-      }
-      if (state.financeSubtab === 'reserva') {
-        renderReserveTab();
+      if (state.financeSubtab === 'fluxo') renderCashflowTimeline();
+      if (state.financeSubtab === 'graficos') renderFinanceCharts();
+      if (state.financeSubtab === 'reserva') renderReserveTab();
+
+      const searchTerm = (document.getElementById('fin-search-input')?.value || '').trim().toLowerCase();
+      let items = [...monthItems];
+      if (searchTerm) {
+        items = items.filter(f =>
+          (f.Descricao || '').toLowerCase().includes(searchTerm) ||
+          (f.Categoria || '').toLowerCase().includes(searchTerm)
+        );
       }
 
-      let items = [...monthItems];
-      if (state.financeTypeFilter === 'Pendentes') {
-        items = items.filter(f => f.Tipo !== 'Entrada' && f.Status !== 'Pago');
-      } else if (state.financeTypeFilter === 'Pagos') {
-        items = items.filter(f => f.Status === 'Pago');
-      } else if (state.financeTypeFilter !== 'Todos') {
-        items = items.filter(f => f.Tipo === state.financeTypeFilter);
-      }
+      if (state.financeTypeFilter === 'Pendentes') items = items.filter(f => f.Tipo !== 'Entrada' && f.Status !== 'Pago');
+      else if (state.financeTypeFilter === 'Pagos') items = items.filter(f => f.Status === 'Pago');
+      else if (state.financeTypeFilter !== 'Todos') items = items.filter(f => f.Tipo === state.financeTypeFilter);
 
       items.sort((a, b) => {
         const aPaid = a.Status === 'Pago' ? 1 : 0;
         const bPaid = b.Status === 'Pago' ? 1 : 0;
         if (aPaid !== bPaid) return aPaid - bPaid;
-        return (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
+        if (aPaid === 0) return (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
+        return (b.Data || '0000-00-00').localeCompare(a.Data || '0000-00-00');
       });
 
       const container = document.getElementById('finance-list');
       if (!items.length) {
-        container.innerHTML = emptyState('fa-wallet', `Nenhum lançamento em ${formatYearMonthLabel(selectedMonth)}.`);
+        container.innerHTML = emptyState('fa-wallet', `Nenhum lançamento encontrado em ${formatYearMonthLabel(selectedMonth)}.`);
         return;
       }
 
@@ -1251,54 +1251,41 @@
         const responsavel = f.QuemPagou || f.Responsavel || '';
         const isOverdue = !isEntrada && !isPago && f.Data && f.Data < today;
         const isDueToday = !isEntrada && !isPago && f.Data && f.Data === today;
+        const catMeta = getCategoryMeta(f.Categoria);
 
-        const dueLabel = isEntrada
-          ? `Recebimento: ${formatDateBR(f.Data)}`
-          : `Vence: ${formatDateBR(f.Data)}`;
-
+        const dueLabel = isEntrada ? `Recebimento: ${formatDateBR(f.Data)}` : isPago ? `Data: ${formatDateBR(f.Data)}` : `Vence: ${formatDateBR(f.Data)}`;
         const actionButton = isEntrada
-          ? `<button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-sky-500/15 text-sky-300 border border-sky-500/35'}">
-              ${isPago ? 'Recebido ✓' : 'Confirmar'}
-            </button>`
-          : `<button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40'}">
-              ${isPago ? 'Pago ✓' : 'Dar baixa'}
-            </button>`;
+          ? `<button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-sky-500/15 text-sky-300 border border-sky-500/35'}">${isPago ? 'Recebido ✓' : 'Confirmar'}</button>`
+          : `<button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40'}">${isPago ? 'Pago ✓' : 'Dar baixa'}</button>`;
 
         return `
-          <div class="p-3.5 rounded-2xl bg-[#0F1623] border ${isOverdue ? 'border-rose-500/50' : isDueToday ? 'border-amber-400/50' : 'border-[#1F2B40]'} flex items-center justify-between gap-3 ${isPago ? 'opacity-75' : ''}">
+          <div class="p-3.5 rounded-2xl bg-[#0F1623] border ${isOverdue ? 'border-rose-500/50' : isDueToday ? 'border-amber-400/50' : 'border-[#1F2B40]'} flex items-center justify-between gap-3 ${isPago ? 'opacity-85' : ''}">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${renderSpaceBadge(f)}
-                <span class="text-[10px] px-2 py-0.5 rounded-md bg-[#151E2E] text-slate-300 border border-[#1F2B40]">${escapeHtml(f.Tipo)}</span>
+                <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md bg-[#151E2E] text-slate-200 border border-[#1F2B40]">
+                  <i class="fa-solid ${catMeta.icon} ${catMeta.color} text-[9px]"></i> ${escapeHtml(f.Categoria || f.Tipo)}
+                </span>
                 ${isOverdue ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-bold">Atrasada</span>` : ''}
-                ${isDueToday ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">Vence hoje</span>` : ''}
-                ${f.Categoria ? `<span class="text-[10px] text-slate-400">${escapeHtml(f.Categoria)}</span>` : ''}
+                ${isDueToday ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">Hoje</span>` : ''}
               </div>
               <div class="font-semibold text-sm text-white mt-1.5 truncate">${escapeHtml(f.Descricao)}</div>
               <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400 flex-wrap">
                 <span class="${isOverdue ? 'text-rose-400 font-semibold' : ''}">${dueLabel}</span>
-                ${responsavel && !isEntrada ? `<span>• Pagar por: <strong class="text-slate-200">${escapeHtml(responsavel === 'Ambas' ? 'Ambas (50/50)' : responsavel)}</strong></span>` : ''}
-                ${f.Divisao && f.Divisao !== 'Individual' ? `<span>• Divisão ${escapeHtml(f.Divisao)}</span>` : ''}
+                ${responsavel && !isEntrada ? `<span>• ${escapeHtml(responsavel === 'Ambas' ? 'Ambas (50/50)' : responsavel)}</span>` : ''}
               </div>
-              ${isPago && f.DataPagamento ? `<div class="text-[10px] text-emerald-400/90 mt-1"><i class="fa-solid fa-check mr-1"></i>${isEntrada ? 'Recebido' : 'Baixa dada'} em ${formatDateBR(f.DataPagamento)}</div>` : ''}
               ${proj ? `<div class="text-[10px] text-violet-400 mt-0.5"><i class="fa-solid fa-folder-open mr-1"></i>${escapeHtml(proj)}</div>` : ''}
             </div>
 
             <div class="text-right shrink-0 flex flex-col items-end gap-1.5">
               <div>
-                <div class="font-display font-bold text-sm ${isEntrada ? 'text-emerald-400' : 'text-slate-100'}">
-                  ${isEntrada ? '+' : '-'} ${formatBRL(effectiveVal)}
-                </div>
-                ${isIndividualView && shared ? `<div class="text-[10px] text-violet-300">Sua parte (50% de ${formatBRL(f.Valor)})</div>` : ''}
+                <div class="font-display font-bold text-sm ${isEntrada ? 'text-emerald-400' : 'text-slate-100'}">${isEntrada ? '+' : '-'} ${formatBRL(effectiveVal)}</div>
+                ${isIndividualView && shared ? `<div class="text-[10px] text-violet-300">50% de ${formatBRL(f.Valor)}</div>` : ''}
               </div>
               <div class="flex items-center gap-1.5">
                 ${actionButton}
-                <button onclick="openEditFinanceModal('${f.ID}')" title="Editar lançamento" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center">
-                  <i class="fa-solid fa-pen text-[11px]"></i>
-                </button>
-                <button onclick="handleDelete('Financas', '${f.ID}')" title="Excluir" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
-                  <i class="fa-solid fa-trash-can text-[11px]"></i>
-                </button>
+                <button onclick="openEditRecordModal('Financas', '${f.ID}')" title="Editar" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                <button onclick="handleDelete('Financas', '${f.ID}')" title="Excluir" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
               </div>
             </div>
           </div>
@@ -1306,64 +1293,44 @@
       }).join('');
     }
 
-    // LINHA DO TEMPO CRONOLÓGICA (RECEBIMENTOS X VENCIMENTOS DIA A DIA)
     function renderCashflowTimeline() {
       const today = getLocalTodayStr();
       const selectedMonth = state.selectedFinanceMonth;
       const isIndividualView = state.globalFilter === 'Camille' || state.globalFilter === 'Larissa';
 
-      document.getElementById('btn-flow-previsto').className = state.flowMode === 'previsto'
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-violet-500/25 text-violet-200 border border-violet-400/40'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-400';
-
-      document.getElementById('btn-flow-realizado').className = state.flowMode === 'realizado'
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-400';
+      document.getElementById('btn-flow-previsto').className = state.flowMode === 'previsto' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-violet-500/25 text-violet-200 border border-violet-400/40' : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-400';
+      document.getElementById('btn-flow-realizado').className = state.flowMode === 'realizado' ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40' : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-400';
 
       const monthItems = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(selectedMonth));
-
       let q1In = 0, q1Out = 0, q2In = 0, q2Out = 0;
+
       monthItems.forEach(f => {
         const day = Number((f.Data || '0000-00-01').split('-')[2]) || 1;
         const val = getEffectiveFinanceAmount(f);
         const countIncome = state.flowMode === 'previsto' || f.Status === 'Pago';
-
-        if (day <= 15) {
-          if (f.Tipo === 'Entrada') { if (countIncome) q1In += val; }
-          else q1Out += val;
-        } else {
-          if (f.Tipo === 'Entrada') { if (countIncome) q2In += val; }
-          else q2Out += val;
-        }
+        if (day <= 15) { if (f.Tipo === 'Entrada') { if (countIncome) q1In += val; } else q1Out += val; }
+        else { if (f.Tipo === 'Entrada') { if (countIncome) q2In += val; } else q2Out += val; }
       });
 
-      const q1Bal = q1In - q1Out;
-      const q2Bal = q2In - q2Out;
       document.getElementById('q1-in').textContent = formatBRL(q1In);
       document.getElementById('q1-out').textContent = formatBRL(q1Out);
       const q1BalEl = document.getElementById('q1-bal');
-      q1BalEl.textContent = formatBRL(q1Bal);
-      q1BalEl.className = q1Bal < 0 ? 'text-rose-400' : 'text-emerald-400';
+      q1BalEl.textContent = formatBRL(q1In - q1Out);
+      q1BalEl.className = (q1In - q1Out) < 0 ? 'text-rose-400' : 'text-emerald-400';
 
       document.getElementById('q2-in').textContent = formatBRL(q2In);
       document.getElementById('q2-out').textContent = formatBRL(q2Out);
       const q2BalEl = document.getElementById('q2-bal');
-      q2BalEl.textContent = formatBRL(q2Bal);
-      q2BalEl.className = q2Bal < 0 ? 'text-rose-400' : 'text-emerald-400';
+      q2BalEl.textContent = formatBRL(q2In - q2Out);
+      q2BalEl.className = (q2In - q2Out) < 0 ? 'text-rose-400' : 'text-emerald-400';
 
       const sorted = [...monthItems].sort((a, b) => {
         const dCmp = (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
-        if (dCmp !== 0) return dCmp;
-        const aIn = a.Tipo === 'Entrada' ? 0 : 1;
-        const bIn = b.Tipo === 'Entrada' ? 0 : 1;
-        return aIn - bIn;
+        return dCmp !== 0 ? dCmp : ((a.Tipo === 'Entrada' ? 0 : 1) - (b.Tipo === 'Entrada' ? 0 : 1));
       });
 
       const timelineEl = document.getElementById('cashflow-timeline');
-      if (!sorted.length) {
-        timelineEl.innerHTML = emptyState('fa-timeline', `Nenhum recebimento ou vencimento cadastrado em ${formatYearMonthLabel(selectedMonth)}.`);
-        return;
-      }
+      if (!sorted.length) { timelineEl.innerHTML = emptyState('fa-timeline', `Nenhum lançamento em ${formatYearMonthLabel(selectedMonth)}.`); return; }
 
       let runningBalance = 0;
       timelineEl.innerHTML = sorted.map(f => {
@@ -1371,14 +1338,7 @@
         const isPago = f.Status === 'Pago';
         const shared = isSharedItem(f);
         const val = getEffectiveFinanceAmount(f);
-
-        if (isEntrada) {
-          if (state.flowMode === 'previsto' || isPago) {
-            runningBalance += val;
-          }
-        } else {
-          runningBalance -= val;
-        }
+        if (isEntrada) { if (state.flowMode === 'previsto' || isPago) runningBalance += val; } else runningBalance -= val;
 
         const isNegativeAfter = !isEntrada && !isPago && runningBalance < 0;
         const isToday = f.Data === today;
@@ -1387,45 +1347,31 @@
         return `
           <div class="relative pl-4 border-l-2 ${isEntrada ? 'border-emerald-500/60' : isNegativeAfter ? 'border-rose-500' : 'border-[#1F2B40]'}">
             <span class="absolute -left-[7px] top-4 w-3 h-3 rounded-full ${isEntrada ? 'bg-emerald-400' : isNegativeAfter ? 'bg-rose-500 animate-pulse' : isPago ? 'bg-slate-600' : 'bg-amber-400'} border-2 border-[#080C14]"></span>
-
             <div class="p-3 rounded-2xl bg-[#0F1623] border ${isNegativeAfter ? 'border-rose-500/50 bg-rose-950/10' : isEntrada ? 'border-emerald-500/25' : 'border-[#1F2B40]'} space-y-2 ${ignoredIncome ? 'opacity-50' : ''}">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-[11px] font-bold ${isToday ? 'text-sky-300' : 'text-slate-300'}">${formatDateBR(f.Data)} ${isToday ? '(Hoje)' : ''}</span>
-                    <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${isEntrada ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">
-                      ${isEntrada ? 'Recebimento' : 'Vencimento'}
-                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${isEntrada ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${isEntrada ? 'Entrada' : 'Saída'}</span>
                     ${shared ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">Casal</span>` : ''}
                   </div>
                   <div class="text-sm font-semibold text-white mt-1 truncate">${escapeHtml(f.Descricao)}</div>
-                  ${ignoredIncome ? `<div class="text-[10px] text-slate-400 mt-0.5">Ainda não recebido (não somado neste modo)</div>` : ''}
                 </div>
-
                 <div class="text-right shrink-0">
-                  <div class="font-display font-bold text-sm ${isEntrada ? 'text-emerald-400' : 'text-slate-100'}">
-                    ${isEntrada ? '+' : '-'} ${formatBRL(val)}
-                  </div>
+                  <div class="font-display font-bold text-sm ${isEntrada ? 'text-emerald-400' : 'text-slate-100'}">${isEntrada ? '+' : '-'} ${formatBRL(val)}</div>
                   ${isIndividualView && shared ? `<div class="text-[9px] text-violet-300">50% de ${formatBRL(f.Valor)}</div>` : ''}
                 </div>
               </div>
-
-              <!-- Barra de Saldo Acumulado após essa data -->
               <div class="flex items-center justify-between pt-2 border-t border-[#1F2B40]/70 text-[11px]">
                 <div class="flex items-center gap-1.5">
                   <span class="text-slate-400">Saldo na data:</span>
-                  <span class="font-display font-bold ${runningBalance < 0 ? 'text-rose-400' : 'text-emerald-300'}">
-                    ${formatBRL(runningBalance)}
-                  </span>
+                  <span class="font-display font-bold ${runningBalance < 0 ? 'text-rose-400' : 'text-emerald-300'}">${formatBRL(runningBalance)}</span>
                   ${isNegativeAfter ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">Falta saldo!</span>` : ''}
                 </div>
-
                 <div class="flex items-center gap-1.5">
-                  <button onclick="openEditFinanceModal('${f.ID}')" title="Editar valor" class="w-6 h-6 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-300 flex items-center justify-center">
-                    <i class="fa-solid fa-pen text-[9px]"></i>
-                  </button>
+                  <button onclick="openEditRecordModal('Financas', '${f.ID}')" class="w-6 h-6 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-300 flex items-center justify-center"><i class="fa-solid fa-pen text-[9px]"></i></button>
                   <button onclick="handleToggleFinanceStatus('${f.ID}', '${f.Status}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${isPago ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : isEntrada ? 'bg-sky-500/15 text-sky-300 border border-sky-500/35' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'}">
-                    ${isPago ? (isEntrada ? 'Recebido ✓' : 'Pago ✓') : (isEntrada ? 'Confirmar entrada' : 'Dar baixa')}
+                    ${isPago ? (isEntrada ? 'Recebido ✓' : 'Pago ✓') : (isEntrada ? 'Confirmar' : 'Dar baixa')}
                   </button>
                 </div>
               </div>
@@ -1435,7 +1381,6 @@
       }).join('');
     }
 
-    // GRÁFICOS FINANCEIROS
     function renderFinanceCharts() {
       if (typeof Chart === 'undefined') return;
       const selectedMonth = state.selectedFinanceMonth;
@@ -1446,9 +1391,8 @@
 
       monthItems.forEach(f => {
         const val = getEffectiveFinanceAmount(f);
-        if (f.Tipo === 'Entrada') {
-          entradas += val;
-        } else {
+        if (f.Tipo === 'Entrada') entradas += val;
+        else {
           totalSaidas += val;
           if (f.Status === 'Pago') jaPago += val;
           const cat = (f.Categoria || '').trim() || 'Sem categoria';
@@ -1462,29 +1406,15 @@
         flowChartInstance = new Chart(flowCanvas, {
           type: 'bar',
           data: {
-            labels: ['Entradas', 'Total Dívidas', 'Já Pago'],
-            datasets: [{
-              data: [entradas, totalSaidas, jaPago],
-              backgroundColor: ['#34D399', '#FB7185', '#38BDF8'],
-              borderRadius: 10,
-              maxBarThickness: 44
-            }]
+            labels: ['Entradas', 'Total Saídas', 'Já Pago'],
+            datasets: [{ data: [entradas, totalSaidas, jaPago], backgroundColor: ['#34D399', '#FB7185', '#38BDF8'], borderRadius: 10, maxBarThickness: 44 }]
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: { label: ctx => ' ' + formatBRL(ctx.raw) }
-              }
-            },
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + formatBRL(ctx.raw) } } },
             scales: {
-              x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11, family: 'Inter' } } },
-              y: {
-                grid: { color: '#1F2B40' },
-                ticks: { color: '#64748B', font: { size: 10, family: 'Inter' }, callback: v => 'R$ ' + v }
-              }
+              x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } },
+              y: { grid: { color: '#1F2B40' }, ticks: { color: '#64748B', font: { size: 10 }, callback: v => 'R$ ' + v } }
             }
           }
         });
@@ -1493,19 +1423,11 @@
       const entries = Object.entries(categoryMap).sort((a, b) => b[1] - a[1]);
       const wrapper = document.getElementById('chart-category-wrapper');
       const emptyMsg = document.getElementById('chart-category-empty');
-
-      if (!entries.length) {
-        wrapper.classList.add('hidden');
-        emptyMsg.classList.remove('hidden');
-        return;
-      }
+      if (!entries.length) { wrapper.classList.add('hidden'); emptyMsg.classList.remove('hidden'); return; }
 
       wrapper.classList.remove('hidden');
       emptyMsg.classList.add('hidden');
-
       const palette = ['#A78BFA', '#38BDF8', '#FB7185', '#FBBF24', '#34D399', '#F472B6', '#60A5FA', '#FB923C'];
-      const labels = entries.map(e => e[0]);
-      const values = entries.map(e => e[1]);
 
       const catCanvas = document.getElementById('chart-categories');
       if (catCanvas) {
@@ -1513,36 +1435,22 @@
         categoryChartInstance = new Chart(catCanvas, {
           type: 'doughnut',
           data: {
-            labels: labels,
-            datasets: [{
-              data: values,
-              backgroundColor: labels.map((_, i) => palette[i % palette.length]),
-              borderColor: '#0F1623',
-              borderWidth: 3
-            }]
+            labels: entries.map(e => e[0]),
+            datasets: [{ data: entries.map(e => e[1]), backgroundColor: entries.map((_, i) => palette[i % palette.length]), borderColor: '#0F1623', borderWidth: 3 }]
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '64%',
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: { label: ctx => ` ${ctx.label}: ${formatBRL(ctx.raw)}` }
-              }
-            }
+            responsive: true, maintainAspectRatio: false, cutout: '64%',
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${formatBRL(ctx.raw)}` } } }
           }
         });
       }
 
-      const breakdownEl = document.getElementById('category-breakdown-list');
-      breakdownEl.innerHTML = entries.map(([cat, val], idx) => {
+      document.getElementById('category-breakdown-list').innerHTML = entries.map(([cat, val], idx) => {
         const pct = totalSaidas > 0 ? Math.round((val / totalSaidas) * 100) : 0;
-        const color = palette[idx % palette.length];
         return `
           <div class="flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span>
               <span class="text-slate-200 font-medium truncate">${escapeHtml(cat)}</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1554,7 +1462,6 @@
       }).join('');
     }
 
-    // 2.4 RESERVA & INTELIGÊNCIA DE ECONOMIA
     function renderReserveTab() {
       const selectedMonth = state.selectedFinanceMonth;
       const monthItems = filterBySpace(state.data.Financas).filter(f => (f.Data || '').startsWith(selectedMonth));
@@ -1564,56 +1471,33 @@
 
       monthItems.forEach(f => {
         const val = getEffectiveFinanceAmount(f);
-        if (f.Tipo === 'Entrada') {
-          entradas += val;
-        } else {
+        if (f.Tipo === 'Entrada') entradas += val;
+        else {
           totalSaidas += val;
-          if (f.Status !== 'Pago') {
-            faturasAbertas += val;
-            qtdFaturasAbertas++;
-          }
+          if (f.Status !== 'Pago') { faturasAbertas += val; qtdFaturasAbertas++; }
           const cat = (f.Categoria || '').trim() || f.Tipo || 'Outros';
           categoryMap[cat] = (categoryMap[cat] || 0) + val;
         }
       });
 
       const sobraFinal = entradas - totalSaidas;
-
-      // Calcula o menor saldo intermediário no fluxo cronológico para evitar guardar dinheiro que fará falta antes do próximo recebimento
       const sorted = [...monthItems].sort((a, b) => {
         const dCmp = (a.Data || '9999-99-99').localeCompare(b.Data || '9999-99-99');
-        if (dCmp !== 0) return dCmp;
-        return (a.Tipo === 'Entrada' ? 0 : 1) - (b.Tipo === 'Entrada' ? 0 : 1);
+        return dCmp !== 0 ? dCmp : ((a.Tipo === 'Entrada' ? 0 : 1) - (b.Tipo === 'Entrada' ? 0 : 1));
       });
 
-      let running = 0;
-      let minRunningAfterFirstIncome = Infinity;
-      let sawIncome = false;
-
+      let running = 0, minRunningAfterIncome = Infinity, sawIncome = false;
       sorted.forEach(f => {
         const val = getEffectiveFinanceAmount(f);
-        if (f.Tipo === 'Entrada') {
-          running += val;
-          sawIncome = true;
-        } else {
-          running -= val;
-          if (sawIncome && running < minRunningAfterFirstIncome) {
-            minRunningAfterFirstIncome = running;
-          }
-        }
+        if (f.Tipo === 'Entrada') { running += val; sawIncome = true; }
+        else { running -= val; if (sawIncome && running < minRunningAfterIncome) minRunningAfterIncome = running; }
       });
 
-      let aporteSeguro = 0;
-      if (sobraFinal > 0) {
-        if (sawIncome && minRunningAfterFirstIncome !== Infinity) {
-          aporteSeguro = Math.max(0, Math.min(sobraFinal, minRunningAfterFirstIncome));
-        } else {
-          aporteSeguro = sobraFinal;
-        }
-      }
+      let aporteSeguro = sobraFinal > 0
+        ? (sawIncome && minRunningAfterIncome !== Infinity ? Math.max(0, Math.min(sobraFinal, minRunningAfterIncome)) : sobraFinal)
+        : 0;
 
       const commitmentPct = entradas > 0 ? Math.round((totalSaidas / entradas) * 100) : (totalSaidas > 0 ? 100 : 0);
-
       document.getElementById('res-safe-amount').textContent = formatBRL(aporteSeguro);
       document.getElementById('res-month-surplus').textContent = formatBRL(sobraFinal);
       document.getElementById('res-month-surplus').className = `font-display font-bold text-sm mt-0.5 block ${sobraFinal < 0 ? 'text-rose-400' : 'text-emerald-300'}`;
@@ -1621,166 +1505,89 @@
       document.getElementById('res-commitment-pct').className = `font-display font-bold text-sm mt-0.5 block ${commitmentPct > 85 ? 'text-rose-400' : commitmentPct > 70 ? 'text-amber-300' : 'text-emerald-300'}`;
 
       const safeDescEl = document.getElementById('res-safe-desc');
-      if (sobraFinal <= 0) {
-        safeDescEl.textContent = 'Neste mês as saídas previstas empatam ou superam as entradas. Foque em quitar as faturas antes de separar dinheiro para a Caixinha.';
-      } else if (aporteSeguro < sobraFinal) {
-        safeDescEl.textContent = `Sua sobra final é ${formatBRL(sobraFinal)}, mas há um aperto intermediário entre datas de vencimento. Guarde até ${formatBRL(aporteSeguro)} agora e o restante após o próximo recebimento.`;
-      } else {
-        safeDescEl.textContent = `Seu fluxo está folgado durante todo o mês! Você pode transferir até ${formatBRL(aporteSeguro)} para a Caixinha Nubank ou Mercado Pago sem comprometer nenhuma fatura.`;
-      }
+      if (sobraFinal <= 0) safeDescEl.textContent = 'Neste mês as saídas empatam ou superam as entradas. Quite as contas antes de separar para a Caixinha.';
+      else if (aporteSeguro < sobraFinal) safeDescEl.textContent = `Sobra final de ${formatBRL(sobraFinal)}, mas há aperto entre vencimentos. Guarde ${formatBRL(aporteSeguro)} agora e o restante após o próximo recebimento.`;
+      else safeDescEl.textContent = `Fluxo livre no mês inteiro! Você pode guardar até ${formatBRL(aporteSeguro)} agora sem comprometer nenhuma conta.`;
 
       const alertBox = document.getElementById('res-open-bills-alert');
       if (qtdFaturasAbertas > 0) {
         alertBox.classList.remove('hidden');
-        document.getElementById('res-open-bills-text').innerHTML = `Você ainda tem <strong>${qtdFaturasAbertas} lançamento(s) em aberto</strong> somando <strong>${formatBRL(faturasAbertas)}</strong>. Se alguma fatura de cartão aumentar até fechar, atualize pelo ícone de lápis no Extrato.`;
-      } else {
-        alertBox.classList.add('hidden');
-      }
+        document.getElementById('res-open-bills-text').innerHTML = `Há <strong>${qtdFaturasAbertas} conta(s) em aberto</strong> somando <strong>${formatBRL(faturasAbertas)}</strong>.`;
+      } else alertBox.classList.add('hidden');
 
-      // Insights objetivos de economia
-      const insightsEl = document.getElementById('res-insights-list');
       const insights = [];
-
       if (entradas > 0) {
         const meta20 = entradas * 0.20;
-        if (sobraFinal >= meta20) {
-          insights.push({
-            icon: 'fa-circle-check text-emerald-400',
-            title: 'Meta de 20% atingida',
-            desc: `Você está poupando ${Math.round((sobraFinal / entradas) * 100)}% da renda deste mês (acima do ideal de ${formatBRL(meta20)}).`
-          });
-        } else {
-          const gap = Math.max(0, meta20 - Math.max(0, sobraFinal));
-          insights.push({
-            icon: 'fa-bullseye text-amber-400',
-            title: `Meta recomendada: ${formatBRL(meta20)} (20% da renda)`,
-            desc: `Reduzir ${formatBRL(gap)} nos gastos variáveis deste mês já coloca você na faixa saudável de reserva.`
-          });
-        }
+        if (sobraFinal >= meta20) insights.push({ icon: 'fa-circle-check text-emerald-400', title: 'Meta de 20% atingida', desc: `Poupando ${Math.round((sobraFinal / entradas) * 100)}% da renda deste mês.` });
+        else insights.push({ icon: 'fa-bullseye text-amber-400', title: `Meta recomendada: ${formatBRL(meta20)} (20%)`, desc: `Economizar ${formatBRL(Math.max(0, meta20 - Math.max(0, sobraFinal)))} nos gastos variáveis coloca você na faixa ideal.` });
       }
-
       const topCat = Object.entries(categoryMap).sort((a, b) => b[1] - a[1])[0];
       if (topCat && totalSaidas > 0) {
-        const [catName, catVal] = topCat;
-        const catPct = Math.round((catVal / totalSaidas) * 100);
-        const cut15 = catVal * 0.15;
-        insights.push({
-          icon: 'fa-scissors text-sky-400',
-          title: `Maior peso: ${escapeHtml(catName)} (${catPct}% das saídas)`,
-          desc: `Total de ${formatBRL(catVal)}. Cortar 15% nessa frente libera +${formatBRL(cut15)} direto para render.`
-        });
+        insights.push({ icon: 'fa-scissors text-sky-400', title: `Maior peso: ${escapeHtml(topCat[0])} (${Math.round((topCat[1] / totalSaidas) * 100)}%)`, desc: `Total de ${formatBRL(topCat[1])}. Cortar 15% libera +${formatBRL(topCat[1] * 0.15)} para suas metas.` });
       }
 
-      if (!insights.length) {
-        insightsEl.innerHTML = `<p class="text-xs text-slate-500">Cadastre suas receitas e faturas do mês para gerar recomendações personalizadas.</p>`;
-      } else {
-        insightsEl.innerHTML = insights.map(item => `
-          <div class="p-3 rounded-xl bg-[#151E2E]/90 border border-[#1F2B40] flex items-start gap-2.5">
-            <i class="fa-solid ${item.icon} text-xs mt-0.5 shrink-0"></i>
-            <div>
-              <div class="text-xs font-bold text-white">${item.title}</div>
-              <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${item.desc}</p>
+      document.getElementById('res-insights-list').innerHTML = !insights.length
+        ? `<p class="text-xs text-slate-500">Cadastre receitas e gastos para gerar recomendações.</p>`
+        : insights.map(item => `
+            <div class="p-3 rounded-xl bg-[#151E2E]/90 border border-[#1F2B40] flex items-start gap-2.5">
+              <i class="fa-solid ${item.icon} text-xs mt-0.5 shrink-0"></i>
+              <div><div class="text-xs font-bold text-white">${item.title}</div><p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${item.desc}</p></div>
             </div>
-          </div>
-        `).join('');
-      }
+          `).join('');
 
-      // Inicializa o simulador com o aporte seguro (ou R$ 200 padrão se estiver zerado)
-      const simInput = document.getElementById('res-sim-input');
-      const simSlider = document.getElementById('res-sim-slider');
+      const moneyGoals = filterBySpace(state.data.Metas).filter(m => (m.Unidade || '').trim() === 'R$' && m.Status !== 'Concluida');
+      document.getElementById('reserve-target-goal').innerHTML = !moneyGoals.length
+        ? `<option value="">Crie uma meta em R$ na aba Planos primeiro</option>`
+        : moneyGoals.map(g => `<option value="${g.ID}">${escapeHtml(g.Titulo)} (${formatBRL(g.ValorAtual)} / ${formatBRL(g.ValorAlvo)})</option>`).join('');
+
       const initialSimVal = Math.round(aporteSeguro > 0 ? aporteSeguro : 200);
+      const simSlider = document.getElementById('res-sim-slider');
       simSlider.max = Math.max(3000, Math.ceil(initialSimVal / 500) * 500);
       simSlider.value = initialSimVal;
-      simInput.value = initialSimVal;
+      document.getElementById('res-sim-input').value = initialSimVal;
       updateCdiSimulation();
     }
 
-    function syncSimSlider(val) {
-      document.getElementById('res-sim-input').value = val;
-      updateCdiSimulation();
-    }
+    function syncSimSlider(val) { document.getElementById('res-sim-input').value = val; updateCdiSimulation(); }
 
     function updateCdiSimulation() {
       const principal = Math.max(0, Number(document.getElementById('res-sim-input').value) || 0);
       const slider = document.getElementById('res-sim-slider');
       if (principal <= Number(slider.max)) slider.value = principal;
 
-      // Taxa líquida mensal aproximada considerando ~100% CDI (Selic ~11,25% a.a. -> ~0,89% bruto -> ~0,72% líquido após IR)
-      const monthlyRate = 0.0072;
-
-      const calcCompound = (months) => {
-        const total = principal * Math.pow(1 + monthlyRate, months);
-        return { total, gain: total - principal };
-      };
-
-      const m1 = calcCompound(1);
-      const m6 = calcCompound(6);
-      const m12 = calcCompound(12);
-
-      // Aporte mensal recorrente durante 12 meses
-      let recurringTotal = 0;
-      for (let i = 0; i < 12; i++) {
-        recurringTotal = (recurringTotal + principal) * (1 + monthlyRate);
-      }
+      const r = 0.0072;
+      const calc = m => ({ total: principal * Math.pow(1 + r, m), gain: principal * Math.pow(1 + r, m) - principal });
+      const m1 = calc(1), m6 = calc(6), m12 = calc(12);
+      let rec12 = 0;
+      for (let i = 0; i < 12; i++) rec12 = (rec12 + principal) * (1 + r);
 
       document.getElementById('sim-1m').textContent = formatBRL(m1.total);
       document.getElementById('sim-1m-gain').textContent = `+${formatBRL(m1.gain)}`;
-
       document.getElementById('sim-6m').textContent = formatBRL(m6.total);
       document.getElementById('sim-6m-gain').textContent = `+${formatBRL(m6.gain)}`;
-
       document.getElementById('sim-12m').textContent = formatBRL(m12.total);
       document.getElementById('sim-12m-gain').textContent = `+${formatBRL(m12.gain)}`;
-
-      document.getElementById('sim-recurring-12m').textContent = formatBRL(recurringTotal);
+      document.getElementById('sim-recurring-12m').textContent = formatBRL(rec12);
     }
 
     function sendReserveToGoal() {
       const amount = Math.max(0, Number(document.getElementById('res-sim-input').value) || 0);
-      if (amount <= 0) {
-        showToast('Digite um valor maior que zero para guardar.', 'error');
-        return;
-      }
-
-      const moneyGoals = filterBySpace(state.data.Metas).filter(m => (m.Unidade || '').trim() === 'R$' && m.Status !== 'Concluida');
-      if (!moneyGoals.length) {
-        showToast('Crie uma Meta em R$ na aba Planos primeiro!', 'info');
-        switchTab('planos', 'metas');
-        return;
-      }
-
-      const goal = moneyGoals[0];
-      const atual = Number(goal.ValorAtual) || 0;
-      const alvo = Number(goal.ValorAlvo) || 0;
-      const novoValor = atual + amount;
-      const status = novoValor >= alvo ? 'Concluida' : 'Em andamento';
-
-      if (!confirm(`Adicionar ${formatBRL(amount)} na meta "${goal.Titulo}"?\n(Novo acumulado: ${formatBRL(novoValor)})`)) return;
-
-      showToast('Atualizando meta...', 'info');
-      callAxisApi('updateRecord', { aba: 'Metas', id: goal.ID, updates: { ValorAtual: novoValor, Status: status } })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast(`${formatBRL(amount)} somados à meta "${goal.Titulo}"!`, 'success');
-        })
-        .catch(err => showToast('Erro: ' + err.message, 'error'));
+      if (amount <= 0) { showToast('Digite um valor maior que zero.', 'error'); return; }
+      const goalId = document.getElementById('reserve-target-goal').value;
+      const goal = state.data.Metas.find(m => String(m.ID) === String(goalId));
+      if (!goal) { showToast('Crie uma Meta em R$ na aba Planos primeiro!', 'info'); switchTab('planos', 'metas'); return; }
+      depositToGoal(goal.ID, amount);
     }
 
-    // 3. AGENDA
+    // ==================== 3. AGENDA ====================
     function renderAgenda() {
       const today = getLocalTodayStr();
       let items = filterBySpace(state.data.Agenda);
-      if (!state.showPastEvents) {
-        items = items.filter(e => (e.Data || '') >= today);
-      }
+      if (!state.showPastEvents) items = items.filter(e => (e.Data || '') >= today);
       items.sort((a, b) => `${a.Data} ${a.Horario}`.localeCompare(`${b.Data} ${b.Horario}`));
 
       const container = document.getElementById('agenda-list');
-      if (!items.length) {
-        container.innerHTML = emptyState('fa-calendar-days', 'Nenhum compromisso encontrado.');
-        return;
-      }
+      if (!items.length) { container.innerHTML = emptyState('fa-calendar-days', 'Nenhum compromisso encontrado.'); return; }
 
       container.innerHTML = items.map(e => {
         const shared = isSharedItem(e);
@@ -1797,32 +1604,24 @@
               ${e.Local ? `<div class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1.5 text-slate-500"></i>${escapeHtml(e.Local)}</div>` : ''}
               ${e.Observacao ? `<div class="text-[11px] text-slate-400 mt-1 bg-[#151E2E] p-2 rounded-lg">${escapeHtml(e.Observacao)}</div>` : ''}
             </div>
-            <button onclick="handleDelete('Agenda', '${e.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-trash-can text-[11px]"></i>
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openEditRecordModal('Agenda', '${e.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+              <button onclick="handleDelete('Agenda', '${e.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    // 4. TAREFAS & HÁBITOS
+    // ==================== 4. TAREFAS & HÁBITOS ====================
     function renderTarefas() {
       const filterDate = document.getElementById('task-date-filter').value;
       let items = filterBySpace(state.data.Tarefas);
-      if (filterDate) {
-        items = items.filter(t => t.Data === filterDate);
-      }
+      if (filterDate) items = items.filter(t => t.Data === filterDate);
 
-      items.sort((a, b) => {
-        if (a.Status === b.Status) return (a.Horario || '99:99').localeCompare(b.Horario || '99:99');
-        return a.Status === 'Concluida' ? 1 : -1;
-      });
-
+      items.sort((a, b) => a.Status === b.Status ? (a.Horario || '99:99').localeCompare(b.Horario || '99:99') : (a.Status === 'Concluida' ? 1 : -1));
       const container = document.getElementById('tasks-list');
-      if (!items.length) {
-        container.innerHTML = emptyState('fa-list-check', 'Nenhuma tarefa para esta data.');
-        return;
-      }
+      if (!items.length) { container.innerHTML = emptyState('fa-list-check', 'Nenhuma tarefa para esta data.'); return; }
 
       container.innerHTML = items.map(t => {
         const done = t.Status === 'Concluida';
@@ -1844,11 +1643,10 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
               ${renderPriorityDot(t.Prioridade)}
-              <button onclick="handleDelete('Tarefas', '${t.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
-                <i class="fa-solid fa-trash-can text-[11px]"></i>
-              </button>
+              <button onclick="openEditRecordModal('Tarefas', '${t.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+              <button onclick="handleDelete('Tarefas', '${t.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
             </div>
           </div>
         `;
@@ -1859,50 +1657,33 @@
       const today = getLocalTodayStr();
       const last5Days = getLastNDays(5);
       const items = filterBySpace(state.data.Habitos);
-
       const container = document.getElementById('habits-list');
-      if (!items.length) {
-        container.innerHTML = emptyState('fa-fire', 'Nenhum hábito cadastrado ainda.');
-        return;
-      }
+      if (!items.length) { container.innerHTML = emptyState('fa-fire', 'Nenhum hábito cadastrado ainda.'); return; }
 
       container.innerHTML = items.map(h => {
         const completedDates = (h.DatasConcluidas || '').split(',').map(d => d.trim()).filter(Boolean);
         const doneToday = completedDates.includes(today);
-
         return `
           <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="flex items-center gap-2">
-                  ${renderSpaceBadge(h)}
-                  <span class="text-[10px] text-slate-400">${escapeHtml(h.Frequencia || 'Diario')}</span>
-                </div>
+                <div class="flex items-center gap-2">${renderSpaceBadge(h)}<span class="text-[10px] text-slate-400">${escapeHtml(h.Frequencia || 'Diario')}</span></div>
                 <div class="font-display font-bold text-sm text-white mt-1">${escapeHtml(h.Titulo)}</div>
               </div>
               <div class="flex items-center gap-1.5">
                 <button onclick="handleToggleHabit('${h.ID}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${doneToday ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-[#151E2E] text-slate-300 border border-[#1F2B40]'}">
                   ${doneToday ? 'Feito hoje ✓' : 'Marcar hoje'}
                 </button>
-                <button onclick="handleDelete('Habitos', '${h.ID}')" class="w-8 h-8 rounded-xl bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
-                  <i class="fa-solid fa-trash-can text-[11px]"></i>
-                </button>
+                <button onclick="openEditRecordModal('Habitos', '${h.ID}')" class="w-8 h-8 rounded-xl bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                <button onclick="handleDelete('Habitos', '${h.ID}')" class="w-8 h-8 rounded-xl bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
               </div>
             </div>
-
             <div class="flex items-center justify-between pt-2 border-t border-[#1F2B40]/70">
               <span class="text-[10px] text-slate-500">Últimos 5 dias</span>
               <div class="flex gap-1.5">
                 ${last5Days.map(d => {
                   const ok = completedDates.includes(d.iso);
-                  return `
-                    <div class="flex flex-col items-center gap-0.5">
-                      <span class="text-[9px] text-slate-500">${d.dayLabel}</span>
-                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-[10px] ${ok ? 'bg-emerald-500/25 text-emerald-400 border border-emerald-500/40' : 'bg-[#151E2E] text-slate-600'}">
-                        ${ok ? '✓' : '·'}
-                      </span>
-                    </div>
-                  `;
+                  return `<div class="flex flex-col items-center gap-0.5"><span class="text-[9px] text-slate-500">${d.dayLabel}</span><span class="w-5 h-5 rounded-md flex items-center justify-center text-[10px] ${ok ? 'bg-emerald-500/25 text-emerald-400 border border-emerald-500/40' : 'bg-[#151E2E] text-slate-600'}">${ok ? '✓' : '·'}</span></div>`;
                 }).join('')}
               </div>
             </div>
@@ -1911,99 +1692,256 @@
       }).join('');
     }
 
-    // 5. METAS & PROJETOS
+    // ==================== 5. COPILOTO DE METAS (PLANOS > METAS) ====================
+    function analyzeGoalPlan(goal, cadence = 'mensal') {
+      const atual = Number(goal.ValorAtual) || 0;
+      const alvo = Number(goal.ValorAlvo) || 0;
+      const remaining = Math.max(0, alvo - atual);
+      const isMoney = (goal.Unidade || '').trim() === 'R$';
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let hasDeadline = false, daysLeft = 30, monthsLeft = 1;
+      if (goal.Prazo && goal.Prazo.includes('-')) {
+        const [py, pm, pd] = goal.Prazo.split('-').map(Number);
+        const deadlineDate = new Date(py, pm - 1, pd);
+        daysLeft = Math.max(1, Math.ceil((deadlineDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
+        monthsLeft = Math.max(1, Math.round(daysLeft / 30.44));
+        hasDeadline = true;
+      }
+
+      const cadenceMap = {
+        mensal: { steps: Math.max(1, monthsLeft), label: 'mês', short: 'Mês' },
+        '20dias': { steps: Math.max(1, Math.round(daysLeft / 20)), label: '20 dias', short: '20d' },
+        quinzenal: { steps: Math.max(1, Math.round(daysLeft / 15)), label: '15 dias', short: '15d' },
+        '10dias': { steps: Math.max(1, Math.round(daysLeft / 10)), label: '10 dias', short: '10d' },
+        semanal: { steps: Math.max(1, Math.round(daysLeft / 7)), label: 'semana', short: 'Sem' }
+      };
+      const cfg = cadenceMap[cadence] || cadenceMap.mensal;
+      const monthlyNeeded = remaining / Math.max(1, monthsLeft);
+      const perPeriod = remaining / cfg.steps;
+
+      const baseline = getBaselineMonthlyStats();
+      const sobra = baseline.sobra;
+      let difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-bold">Moderado</span>';
+      let adviceText = '';
+
+      if (!isMoney || remaining <= 0) {
+        difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-bold">Concluído!</span>';
+      } else if (baseline.entradas <= 0) {
+        difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-slate-700/60 text-slate-300 font-semibold">Sem base de renda</span>';
+        adviceText = `Para juntar ${formatBRL(alvo)} até o prazo, você precisa guardar <strong>${formatBRL(perPeriod)}</strong> a cada <strong>${cfg.label}</strong> (${formatBRL(monthlyNeeded)}/mês). Cadastre suas receitas em Finanças para o app medir a viabilidade.`;
+      } else if (sobra <= 0) {
+        difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-bold">Muito Difícil</span>';
+        const extraNeeded = monthlyNeeded + Math.abs(sobra);
+        adviceText = `Na base analisada (${formatYearMonthLabel(baseline.refMonth)}), suas saídas superam as entradas em <strong>${formatBRL(Math.abs(sobra))}</strong>. Para guardar <strong>${formatBRL(monthlyNeeded)}/mês</strong>, você precisará cortar gastos variáveis ou gerar <strong>+${formatBRL(extraNeeded)}/mês</strong> em renda extra.`;
+      } else {
+        const ratio = monthlyNeeded / sobra;
+        if (ratio <= 0.55) {
+          difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold">Tranquilo</span>';
+          adviceText = `Totalmente viável! Sua sobra base (${formatBRL(sobra)}/mês) cobre com folga os <strong>${formatBRL(monthlyNeeded)}/mês</strong> necessários e ainda deixa ${formatBRL(sobra - monthlyNeeded)} livres por mês.`;
+        } else if (ratio <= 1.0) {
+          difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">Moderado</span>';
+          adviceText = `Possível com foco: exige <strong>${Math.round(ratio * 100)}%</strong> da sua sobra mensal (${formatBRL(sobra)}). Mantenha o ritmo de <strong>${formatBRL(perPeriod)}</strong> a cada <strong>${cfg.label}</strong>; se guardar menos em algum mês, o guia recalcula os próximos.`;
+        } else {
+          difficultyBadge = '<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-bold">Desafiador</span>';
+          const gapMensal = monthlyNeeded - sobra;
+          const realisticMonths = Math.ceil(remaining / Math.max(50, sobra * 0.85));
+          const realisticDate = new Date();
+          realisticDate.setMonth(realisticDate.getMonth() + realisticMonths);
+          const realisticLabel = realisticDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+          const cutHint = baseline.topCategory
+            ? `reduzir ${formatBRL(gapMensal)} em <strong>${escapeHtml(baseline.topCategory[0])}</strong>/gastos variáveis`
+            : `cortar ${formatBRL(gapMensal)}/mês em gastos`;
+          adviceText = `Pelo seu ritmo atual (sobra de ${formatBRL(sobra)}/mês), faltam <strong>${formatBRL(gapMensal)}/mês</strong>. <strong>Alternativas:</strong> ${cutHint} OU ajustar o prazo para <strong class="capitalize">${realisticLabel}</strong>.`;
+        }
+      }
+
+      const visualBlocksCount = Math.min(24, Math.max(1, cfg.steps));
+      const stepValue = alvo / visualBlocksCount;
+      const completedBlocks = Math.min(visualBlocksCount, Math.floor((atual + 0.01) / stepValue));
+
+      return {
+        atual, alvo, remaining, isMoney, hasDeadline, monthsLeft,
+        stepLabel: cfg.label, stepShort: cfg.short, perPeriod, monthlyNeeded,
+        difficultyBadge, adviceText, visualBlocksCount, stepValue, completedBlocks
+      };
+    }
+
+    function setGoalCadence(goalId, cadence) { state.goalCadenceMap[goalId] = cadence; renderMetas(); }
+
     function renderMetas() {
       const items = filterBySpace(state.data.Metas);
       const container = document.getElementById('goals-list');
-      if (!items.length) {
-        container.innerHTML = emptyState('fa-bullseye', 'Nenhuma meta cadastrada ainda.');
-        return;
-      }
+      if (!items.length) { container.innerHTML = emptyState('fa-bullseye', 'Nenhuma meta cadastrada ainda. Crie sua meta de 2027!'); return; }
 
       container.innerHTML = items.map(m => {
-        const atual = Number(m.ValorAtual) || 0;
-        const alvo = Number(m.ValorAlvo) || 1;
-        const pct = Math.min(100, Math.round((atual / alvo) * 100));
-        const isMoney = (m.Unidade || '').trim() === 'R$';
+        const cadence = state.goalCadenceMap[m.ID] || 'mensal';
+        const plan = analyzeGoalPlan(m, cadence);
+        const pct = Math.min(100, Math.round((plan.atual / (plan.alvo || 1)) * 100));
+        const atualFmt = plan.isMoney ? formatBRL(plan.atual) : `${plan.atual} ${escapeHtml(m.Unidade || '')}`;
+        const alvoFmt = plan.isMoney ? formatBRL(plan.alvo) : `${plan.alvo} ${escapeHtml(m.Unidade || '')}`;
 
-        const atualFmt = isMoney ? formatBRL(atual) : `${atual} ${escapeHtml(m.Unidade || '')}`;
-        const alvoFmt = isMoney ? formatBRL(alvo) : `${alvo} ${escapeHtml(m.Unidade || '')}`;
+        let blocksHtml = '';
+        if (plan.isMoney && plan.alvo > 0) {
+          const blocks = [];
+          for (let i = 1; i <= plan.visualBlocksCount; i++) {
+            const isDone = i <= plan.completedBlocks;
+            blocks.push(`
+              <button onclick="handleDepositBlockClick('${m.ID}', ${i}, ${plan.stepValue.toFixed(2)})"
+                class="p-2 rounded-xl border text-center transition-all active:scale-95 ${isDone ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : 'bg-[#151E2E] hover:bg-[#1F2B40] border-[#1F2B40] text-slate-300'}">
+                <div class="text-[9px] text-slate-400">${plan.stepShort} ${i}</div>
+                <div class="font-display font-bold text-[11px] mt-0.5">${isDone ? '✓' : 'R$ ' + Math.round(plan.stepValue)}</div>
+              </button>
+            `);
+          }
+          blocksHtml = `
+            <div class="pt-3 border-t border-[#1F2B40]/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Mapa Visual (toque p/ marcar)</span>
+                <span class="text-[10px] text-emerald-400 font-semibold">${plan.completedBlocks}/${plan.visualBlocksCount} blocos</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 max-h-44 overflow-y-auto pr-0.5">${blocks.join('')}</div>
+            </div>
+          `;
+        }
 
         return `
-          <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
+          <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3.5">
             <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   ${renderSpaceBadge(m)}
-                  ${m.Prazo ? `<span class="text-[11px] text-slate-400">Prazo: ${formatDateBR(m.Prazo)}</span>` : ''}
+                  ${plan.difficultyBadge}
+                  ${m.Prazo ? `<span class="text-[10px] text-slate-400">Até ${formatDateBR(m.Prazo)} (${plan.monthsLeft} meses)</span>` : ''}
                 </div>
-                <div class="font-display font-bold text-sm text-white mt-1">${escapeHtml(m.Titulo)}</div>
+                <div class="font-display font-bold text-base text-white mt-1.5">${escapeHtml(m.Titulo)}</div>
               </div>
-              <button onclick="handleDelete('Metas', '${m.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
-                <i class="fa-solid fa-trash-can text-[11px]"></i>
-              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openEditRecordModal('Metas', '${m.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                <button onclick="handleDelete('Metas', '${m.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
+              </div>
             </div>
 
             <div>
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-300 font-medium">${atualFmt} <span class="text-slate-500">de ${alvoFmt}</span></span>
-                <span class="font-bold text-emerald-400">${pct}%</span>
+                <span class="text-slate-200 font-semibold">${atualFmt} <span class="text-slate-500 font-normal">de ${alvoFmt}</span></span>
+                <span class="font-display font-bold text-emerald-400">${pct}%</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-[#151E2E] overflow-hidden">
                 <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400 transition-all" style="width: ${pct}%"></div>
               </div>
+              ${plan.remaining > 0 ? `<div class="text-[11px] text-slate-400 mt-1">Faltam <strong class="text-white">${plan.isMoney ? formatBRL(plan.remaining) : plan.remaining}</strong> • Recalculado em tempo real</div>` : ''}
             </div>
 
-            <div class="flex justify-end">
-              <button onclick="handleIncrementGoal('${m.ID}', ${atual}, ${alvo})" class="px-3 py-1.5 rounded-xl bg-[#151E2E] hover:bg-emerald-500/15 border border-[#1F2B40] hover:border-emerald-500/40 text-xs font-semibold text-emerald-300 transition-all">
-                <i class="fa-solid fa-plus mr-1"></i> Atualizar progresso
-              </button>
-            </div>
+            ${plan.isMoney && plan.remaining > 0 ? `
+              <div class="p-3 rounded-xl bg-[#151E2E]/90 border border-[#1F2B40] space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ritmo:</span>
+                  <div class="flex gap-1 bg-[#080C14] p-0.5 rounded-lg border border-[#1F2B40]">
+                    ${[
+                      { id: 'mensal', label: 'Mês' },
+                      { id: '20dias', label: '20d' },
+                      { id: 'quinzenal', label: '15d' },
+                      { id: '10dias', label: '10d' },
+                      { id: 'semanal', label: 'Sem' }
+                    ].map(opt => `
+                      <button onclick="setGoalCadence('${m.ID}', '${opt.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold transition-all ${cadence === opt.id ? 'bg-violet-500/30 text-violet-200' : 'text-slate-500 hover:text-slate-300'}">${opt.label}</button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-slate-300">Guardar a cada <strong>${plan.stepLabel}</strong>:</span>
+                  <span class="font-display font-extrabold text-base text-emerald-400">${formatBRL(plan.perPeriod)}</span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed bg-[#080C14]/60 p-2.5 rounded-lg border border-[#1F2B40]/60">${plan.adviceText}</p>
+              </div>
+            ` : ''}
+
+            ${blocksHtml}
+
+            ${plan.isMoney && plan.remaining > 0 ? `
+              <div class="space-y-2 pt-1">
+                <div class="flex gap-2">
+                  <input type="number" step="1" min="1" id="custom-deposit-${m.ID}" placeholder="Ex: 650 (quanto guardei este mês)" class="flex-1 px-3 py-2 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                  <button onclick="handleCustomGoalDeposit('${m.ID}')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-bold text-emerald-300 shrink-0 transition-all">
+                    + Guardar
+                  </button>
+                </div>
+                <button onclick="depositToGoal('${m.ID}', ${plan.perPeriod.toFixed(2)})" class="w-full py-2 rounded-xl bg-[#151E2E] hover:bg-[#1F2B40] border border-[#1F2B40] text-[11px] font-semibold text-slate-300 transition-all">
+                  Concluir etapa sugerida (+${formatBRL(plan.perPeriod)})
+                </button>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
     }
 
+    function handleCustomGoalDeposit(goalId) {
+      const input = document.getElementById(`custom-deposit-${goalId}`);
+      const val = parseFloat((input?.value || '').replace(',', '.'));
+      if (isNaN(val) || val <= 0) { showToast('Digite o valor que você conseguiu guardar.', 'error'); return; }
+      input.value = '';
+      depositToGoal(goalId, val);
+    }
+
+    function handleDepositBlockClick(goalId, blockIndex, stepValue) {
+      const goal = state.data.Metas.find(m => String(m.ID) === String(goalId));
+      if (!goal) return;
+      const atual = Number(goal.ValorAtual) || 0;
+      const alvo = Number(goal.ValorAlvo) || 0;
+      const targetForBlock = Math.min(alvo, Math.round(blockIndex * stepValue * 100) / 100);
+      const isAlreadyDone = atual >= targetForBlock - 0.5;
+      const novoValor = isAlreadyDone ? Math.max(0, Math.round((blockIndex - 1) * stepValue * 100) / 100) : targetForBlock;
+      const status = novoValor >= alvo ? 'Concluida' : 'Em andamento';
+
+      showToast('Atualizando progresso...', 'info');
+      callAxisApi('updateRecord', { aba: 'Metas', id: goalId, updates: { ValorAtual: novoValor, Status: status } })
+        .then(res => { state.data = res.data; renderAll(); showToast(isAlreadyDone ? 'Etapa desmarcada.' : `Acumulado: ${formatBRL(novoValor)}!`, 'success'); })
+        .catch(err => showToast('Erro: ' + err.message, 'error'));
+    }
+
+    function depositToGoal(goalId, amountToAdd) {
+      const goal = state.data.Metas.find(m => String(m.ID) === String(goalId));
+      if (!goal) return;
+      const novoValor = Math.round(((Number(goal.ValorAtual) || 0) + Number(amountToAdd)) * 100) / 100;
+      const status = novoValor >= (Number(goal.ValorAlvo) || 0) ? 'Concluida' : 'Em andamento';
+
+      showToast('Registrando depósito...', 'info');
+      callAxisApi('updateRecord', { aba: 'Metas', id: goalId, updates: { ValorAtual: novoValor, Status: status } })
+        .then(res => { state.data = res.data; renderAll(); showToast(`+${formatBRL(amountToAdd)} guardados em "${goal.Titulo}"!`, 'success'); })
+        .catch(err => showToast('Erro: ' + err.message, 'error'));
+    }
+
     function renderProjetos() {
       const items = filterBySpace(state.data.Projetos);
       const container = document.getElementById('projects-list');
-      if (!items.length) {
-        container.innerHTML = emptyState('fa-folder-open', 'Nenhum projeto criado ainda.');
-        return;
-      }
+      if (!items.length) { container.innerHTML = emptyState('fa-folder-open', 'Nenhum projeto criado ainda.'); return; }
 
       container.innerHTML = items.map(p => {
         const linkedTasks = state.data.Tarefas.filter(t => t.ProjetoID === p.ID);
         const doneTasks = linkedTasks.filter(t => t.Status === 'Concluida').length;
-        const linkedExpenses = state.data.Financas.filter(f => f.ProjetoID === p.ID && f.Tipo !== 'Entrada');
-        const totalSpent = linkedExpenses.reduce((acc, f) => acc + (Number(f.Valor) || 0), 0);
+        const totalSpent = state.data.Financas.filter(f => f.ProjetoID === p.ID && f.Tipo !== 'Entrada').reduce((acc, f) => acc + (Number(f.Valor) || 0), 0);
         const budget = Number(p.Orcamento) || 0;
 
         return `
           <div class="p-4 rounded-2xl bg-[#0F1623] border border-[#1F2B40] space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="flex items-center gap-2">
-                  ${renderSpaceBadge(p)}
-                  <span class="text-[10px] px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">${escapeHtml(p.Status || 'Planejando')}</span>
-                </div>
+                <div class="flex items-center gap-2">${renderSpaceBadge(p)}<span class="text-[10px] px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">${escapeHtml(p.Status || 'Planejando')}</span></div>
                 <div class="font-display font-bold text-base text-white mt-1.5">${escapeHtml(p.Titulo)}</div>
                 ${p.Descricao ? `<p class="text-xs text-slate-400 mt-1">${escapeHtml(p.Descricao)}</p>` : ''}
               </div>
-              <button onclick="handleDelete('Projetos', '${p.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center">
-                <i class="fa-solid fa-trash-can text-[11px]"></i>
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditRecordModal('Projetos', '${p.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-400 hover:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                <button onclick="handleDelete('Projetos', '${p.ID}')" class="w-7 h-7 rounded-lg bg-[#151E2E] text-slate-500 hover:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
+              </div>
             </div>
-
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#1F2B40]/80 text-xs">
-              <div class="p-2 rounded-xl bg-[#151E2E]">
-                <div class="text-[10px] text-slate-400">Tarefas vinculadas</div>
-                <div class="font-bold text-slate-200 mt-0.5">${doneTasks}/${linkedTasks.length} concluídas</div>
-              </div>
-              <div class="p-2 rounded-xl bg-[#151E2E]">
-                <div class="text-[10px] text-slate-400">Gasto / Orçamento</div>
-                <div class="font-bold text-slate-200 mt-0.5">${formatBRL(totalSpent)} ${budget > 0 ? `/ ${formatBRL(budget)}` : ''}</div>
-              </div>
+              <div class="p-2 rounded-xl bg-[#151E2E]"><div class="text-[10px] text-slate-400">Tarefas</div><div class="font-bold text-slate-200 mt-0.5">${doneTasks}/${linkedTasks.length} concluídas</div></div>
+              <div class="p-2 rounded-xl bg-[#151E2E]"><div class="text-[10px] text-slate-400">Gasto / Orçamento</div><div class="font-bold text-slate-200 mt-0.5">${formatBRL(totalSpent)} ${budget > 0 ? `/ ${formatBRL(budget)}` : ''}</div></div>
             </div>
           </div>
         `;
@@ -2013,60 +1951,22 @@
     // ==================== AÇÕES DE ATUALIZAÇÃO E EXCLUSÃO ====================
     function handleToggleFinanceStatus(id, currentStatus) {
       const isPaying = currentStatus !== 'Pago';
-      const novoStatus = isPaying ? 'Pago' : 'Pendente';
-      const dataPagamento = isPaying ? getLocalTodayStr() : '';
-
       showToast(isPaying ? 'Atualizando...' : 'Reabrindo...', 'info');
-      callAxisApi('updateRecord', { aba: 'Financas', id, updates: { Status: novoStatus, DataPagamento: dataPagamento } })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast(isPaying ? 'Baixa realizada com sucesso!' : 'Marcado como pendente.', 'success');
-        })
+      callAxisApi('updateRecord', { aba: 'Financas', id, updates: { Status: isPaying ? 'Pago' : 'Pendente', DataPagamento: isPaying ? getLocalTodayStr() : '' } })
+        .then(res => { state.data = res.data; renderAll(); showToast(isPaying ? 'Baixa realizada!' : 'Reaberto.', 'success'); })
         .catch(err => showToast('Erro: ' + err.message, 'error'));
-    }
-
-    function handleCompleteTask(id) {
-      handleToggleTask(id, 'Pendente');
     }
 
     function handleToggleTask(id, currentStatus) {
       const novoStatus = currentStatus === 'Concluida' ? 'Pendente' : 'Concluida';
       callAxisApi('updateRecord', { aba: 'Tarefas', id, updates: { Status: novoStatus } })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast(novoStatus === 'Concluida' ? 'Tarefa concluída!' : 'Tarefa reaberta', 'success');
-        })
+        .then(res => { state.data = res.data; renderAll(); showToast(novoStatus === 'Concluida' ? 'Tarefa concluída!' : 'Tarefa reaberta', 'success'); })
         .catch(err => showToast('Erro: ' + err.message, 'error'));
     }
 
     function handleToggleHabit(id) {
-      const today = getLocalTodayStr();
-      callAxisApi('toggleHabitDate', { id, dateStr: today })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast('Hábito atualizado!', 'success');
-        })
-        .catch(err => showToast('Erro: ' + err.message, 'error'));
-    }
-
-    function handleIncrementGoal(id, atual, alvo) {
-      const novoValorStr = prompt(`Valor atual: ${atual} (Alvo: ${alvo}).\nDigite o novo valor acumulado:`, atual);
-      if (novoValorStr === null) return;
-      const novoValor = parseFloat(novoValorStr.replace(',', '.'));
-      if (isNaN(novoValor)) {
-        showToast('Digite um número válido.', 'error');
-        return;
-      }
-      const status = novoValor >= alvo ? 'Concluida' : 'Em andamento';
-      callAxisApi('updateRecord', { aba: 'Metas', id, updates: { ValorAtual: novoValor, Status: status } })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast('Progresso da meta salvo!', 'success');
-        })
+      callAxisApi('toggleHabitDate', { id, dateStr: getLocalTodayStr() })
+        .then(res => { state.data = res.data; renderAll(); showToast('Hábito atualizado!', 'success'); })
         .catch(err => showToast('Erro: ' + err.message, 'error'));
     }
 
@@ -2074,89 +1974,100 @@
       if (!confirm('Deseja excluir este registro?')) return;
       showToast('Excluindo...', 'info');
       callAxisApi('deleteRecord', { aba, id })
-        .then(res => {
-          state.data = res.data;
-          renderAll();
-          showToast('Registro excluído.', 'success');
-        })
+        .then(res => { state.data = res.data; renderAll(); showToast('Registro excluído.', 'success'); })
         .catch(err => showToast('Erro: ' + err.message, 'error'));
     }
 
-    // ==================== MODAL DE CRIAÇÃO E EDIÇÃO DINÂMICA ====================
+    // ==================== MODAL DE CRIAÇÃO E EDIÇÃO ====================
     function openCreateModal() {
       state.editingRecord = null;
       document.getElementById('modal-title').textContent = 'Adicionar ao AXIS';
       document.getElementById('modal-type-bar').classList.remove('hidden');
       document.getElementById('btn-submit-form').textContent = 'Salvar no AXIS';
 
-      const mapTabToModal = {
-        dashboard: 'Financas',
-        financas: 'Financas',
-        agenda: 'Agenda',
-        rotina: state.rotinaSubtab === 'habitos' ? 'Habitos' : 'Tarefas',
-        planos: state.planosSubtab === 'projetos' ? 'Projetos' : 'Metas'
-      };
+      const mapTabToModal = { dashboard: 'Financas', financas: 'Financas', agenda: 'Agenda', rotina: state.rotinaSubtab === 'habitos' ? 'Habitos' : 'Tarefas', planos: state.planosSubtab === 'projetos' ? 'Projetos' : 'Metas' };
       setModalType(mapTabToModal[state.activeTab] || 'Financas');
 
-      const defaultSpace = ['Camille', 'Larissa', 'Compartilhado'].includes(state.globalFilter)
-        ? state.globalFilter
-        : state.currentUser;
+      const defaultSpace = ['Camille', 'Larissa', 'Compartilhado'].includes(state.globalFilter) ? state.globalFilter : state.currentUser;
+      const radio = document.querySelector(`input[name="Espaco"][value="${defaultSpace}"]`);
+      if (radio) radio.checked = true;
+      document.getElementById('create-modal').classList.remove('hidden');
+    }
 
+    function openQuickExpenseModal(categoryName) {
+      state.editingRecord = null;
+      const catMeta = getCategoryMeta(categoryName);
+      document.getElementById('modal-title').textContent = `Gasto Rápido • ${categoryName}`;
+      document.getElementById('modal-type-bar').classList.add('hidden');
+      document.getElementById('btn-submit-form').textContent = 'Registrar gasto agora';
+
+      setModalType('Financas');
+      const defaultSpace = ['Camille', 'Larissa', 'Compartilhado'].includes(state.globalFilter) ? state.globalFilter : state.currentUser;
       const radio = document.querySelector(`input[name="Espaco"][value="${defaultSpace}"]`);
       if (radio) radio.checked = true;
 
+      const form = document.getElementById('dynamic-form');
+      if (form.Tipo) { form.Tipo.value = 'Unico'; toggleFinanceTypeUI('Unico'); }
+      if (form.Data) form.Data.value = getLocalTodayStr();
+      if (form.Categoria) form.Categoria.value = categoryName;
+      if (form.Descricao) form.Descricao.placeholder = catMeta.placeholder;
+      if (form.Status) form.Status.value = 'Pago';
+
       document.getElementById('create-modal').classList.remove('hidden');
+      setTimeout(() => { if (form.Valor) form.Valor.focus(); }, 100);
     }
 
-    function openEditFinanceModal(id) {
-      const item = state.data.Financas.find(f => String(f.ID) === String(id));
-      if (!item) return;
-
-      state.editingRecord = { aba: 'Financas', id: item.ID };
-      document.getElementById('modal-title').textContent = 'Editar Lançamento / Fatura';
+    function openNewGoalPreset() {
+      state.editingRecord = null;
+      document.getElementById('modal-title').textContent = 'Novo Plano de Reserva';
       document.getElementById('modal-type-bar').classList.add('hidden');
-      document.getElementById('btn-submit-form').textContent = 'Salvar alterações';
+      document.getElementById('btn-submit-form').textContent = 'Criar Plano no Copiloto';
 
-      setModalType('Financas');
-
-      const espacoVal = item.Espaco || 'Camille';
-      const radio = document.querySelector(`input[name="Espaco"][value="${espacoVal}"]`);
+      setModalType('Metas');
+      const defaultSpace = ['Camille', 'Larissa', 'Compartilhado'].includes(state.globalFilter) ? state.globalFilter : state.currentUser;
+      const radio = document.querySelector(`input[name="Espaco"][value="${defaultSpace}"]`);
       if (radio) radio.checked = true;
 
       const form = document.getElementById('dynamic-form');
-      if (form.Tipo) {
-        form.Tipo.value = item.Tipo || 'Fixo';
-        toggleFinanceTypeUI(form.Tipo.value);
-      }
-      if (form.Valor) form.Valor.value = item.Valor ?? '';
-      if (form.Descricao) form.Descricao.value = item.Descricao || '';
-      if (form.Data) form.Data.value = item.Data || '';
-      if (form.Categoria) form.Categoria.value = item.Categoria || '';
-      if (form.Status) form.Status.value = item.Status || 'Pendente';
-      if (form.QuemPagou) form.QuemPagou.value = item.QuemPagou || 'Camille';
-      if (form.Divisao) form.Divisao.value = item.Divisao || 'Individual';
-      if (form.ProjetoID) form.ProjetoID.value = item.ProjetoID || '';
+      if (form.Titulo) form.Titulo.value = 'Meta R$ 10 mil • Julho 2027';
+      if (form.ValorAlvo) form.ValorAlvo.value = '10000';
+      if (form.Prazo) form.Prazo.value = '2027-07-31';
 
       document.getElementById('create-modal').classList.remove('hidden');
     }
 
-    function closeCreateModal() {
-      state.editingRecord = null;
-      document.getElementById('create-modal').classList.add('hidden');
+    function openEditRecordModal(aba, id) {
+      const item = (state.data[aba] || []).find(r => String(r.ID) === String(id));
+      if (!item) return;
+
+      state.editingRecord = { aba, id: item.ID };
+      document.getElementById('modal-title').textContent = `Editar ${aba === 'Financas' ? 'Lançamento' : aba.slice(0, -1)}`;
+      document.getElementById('modal-type-bar').classList.add('hidden');
+      document.getElementById('btn-submit-form').textContent = 'Salvar alterações';
+
+      setModalType(aba);
+      const radio = document.querySelector(`input[name="Espaco"][value="${item.Espaco || 'Camille'}"]`);
+      if (radio) radio.checked = true;
+
+      const form = document.getElementById('dynamic-form');
+      Object.keys(item).forEach(key => {
+        if (form[key] && key !== 'Espaco') {
+          form[key].value = item[key] ?? '';
+        }
+      });
+      if (aba === 'Financas' && form.Tipo) toggleFinanceTypeUI(form.Tipo.value);
+
+      document.getElementById('create-modal').classList.remove('hidden');
     }
+
+    function closeCreateModal() { state.editingRecord = null; document.getElementById('create-modal').classList.add('hidden'); }
 
     function syncSharedChoice(source) {
       const payerEl = document.getElementById('fin-payer-select');
       const divEl = document.getElementById('fin-divisao-select');
       const casalRadio = document.querySelector('input[name="Espaco"][value="Compartilhado"]');
-
-      if (source === 'payer' && payerEl && payerEl.value === 'Ambas') {
-        if (divEl) divEl.value = '50/50';
-        if (casalRadio) casalRadio.checked = true;
-      } else if (source === 'divisao' && divEl && divEl.value === '50/50') {
-        if (payerEl) payerEl.value = 'Ambas';
-        if (casalRadio) casalRadio.checked = true;
-      }
+      if (source === 'payer' && payerEl && payerEl.value === 'Ambas') { if (divEl) divEl.value = '50/50'; if (casalRadio) casalRadio.checked = true; }
+      else if (source === 'divisao' && divEl && divEl.value === '50/50') { if (payerEl) payerEl.value = 'Ambas'; if (casalRadio) casalRadio.checked = true; }
     }
 
     function toggleFinanceTypeUI(tipo) {
@@ -2167,15 +2078,15 @@
 
       if (tipo === 'Entrada') {
         dateLabel.textContent = 'Data que vai cair';
-        if (statusSelect) {
-          statusSelect.innerHTML = `<option value="Pendente">A Receber</option><option value="Pago">Já Recebido</option>`;
-        }
+        if (statusSelect) statusSelect.innerHTML = `<option value="Pendente">A Receber</option><option value="Pago">Já Recebido</option>`;
         if (payerWrapper) payerWrapper.classList.add('opacity-40');
+      } else if (tipo === 'Unico') {
+        dateLabel.textContent = 'Data da Compra / Venc.';
+        if (statusSelect) statusSelect.innerHTML = `<option value="Pago">Já Pago (Na hora)</option><option value="Pendente">A Pagar (Fatura)</option>`;
+        if (payerWrapper) payerWrapper.classList.remove('opacity-40');
       } else {
         dateLabel.textContent = 'Data de Vencimento';
-        if (statusSelect) {
-          statusSelect.innerHTML = `<option value="Pendente">A Pagar (Pendente)</option><option value="Pago">Já Pago</option>`;
-        }
+        if (statusSelect) statusSelect.innerHTML = `<option value="Pendente">A Pagar (Pendente)</option><option value="Pago">Já Pago</option>`;
         if (payerWrapper) payerWrapper.classList.remove('opacity-40');
       }
     }
@@ -2184,18 +2095,13 @@
       state.modalType = type;
       document.querySelectorAll('.mtype-btn').forEach(btn => {
         const active = btn.dataset.mtype === type;
-        btn.className = active
-          ? 'mtype-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/20 text-violet-300 border border-violet-400/50 whitespace-nowrap'
-          : 'mtype-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#151E2E] text-slate-400 whitespace-nowrap';
+        btn.className = active ? 'mtype-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/20 text-violet-300 border border-violet-400/50 whitespace-nowrap' : 'mtype-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#151E2E] text-slate-400 whitespace-nowrap';
       });
 
       const today = getLocalTodayStr();
-      const defaultFinDate = state.selectedFinanceMonth === today.slice(0, 7)
-        ? today
-        : `${state.selectedFinanceMonth}-05`;
-
-      const projectOptions = `<option value="">Nenhum projeto</option>` +
-        state.data.Projetos.map(p => `<option value="${p.ID}">${escapeHtml(p.Titulo)}</option>`).join('');
+      const defaultFinDate = state.selectedFinanceMonth === today.slice(0, 7) ? today : `${state.selectedFinanceMonth}-05`;
+      const projectOptions = `<option value="">Nenhum projeto</option>` + state.data.Projetos.map(p => `<option value="${p.ID}">${escapeHtml(p.Titulo)}</option>`).join('');
+      const categoryOptions = STANDARD_CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
 
       const fieldsContainer = document.getElementById('modal-fields');
       const inputClass = "w-full px-3.5 py-2.5 rounded-xl bg-[#151E2E] border border-[#1F2B40] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400";
@@ -2207,41 +2113,41 @@
             <div>
               <label class="${labelClass}">Tipo</label>
               <select name="Tipo" onchange="toggleFinanceTypeUI(this.value)" class="${inputClass}">
+                <option value="Unico">Gasto Tempo Real / Fatura</option>
                 <option value="Fixo">Conta Fixa</option>
-                <option value="Unico">Fatura / Gasto Único</option>
                 <option value="Assinatura">Assinatura</option>
                 <option value="Entrada">Entrada / Recebimento</option>
               </select>
             </div>
             <div>
-              <label class="${labelClass}">Valor Total (R$)</label>
+              <label class="${labelClass}">Valor (R$)</label>
               <input type="number" step="0.01" name="Valor" required placeholder="0,00" class="${inputClass}">
             </div>
           </div>
           <div>
             <label class="${labelClass}">Descrição</label>
-            <input type="text" name="Descricao" required placeholder="Ex: Fatura Nubank, Salário, Mercado..." class="${inputClass}">
+            <input type="text" name="Descricao" required placeholder="Ex: iFood jantar, Supermercado, Fatura Nubank..." class="${inputClass}">
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label id="fin-date-label" class="${labelClass}">Data de Vencimento</label>
+              <label id="fin-date-label" class="${labelClass}">Data da Compra / Venc.</label>
               <input type="date" name="Data" value="${defaultFinDate}" required class="${inputClass}">
             </div>
             <div>
               <label class="${labelClass}">Categoria</label>
-              <input type="text" name="Categoria" placeholder="Ex: Cartão, Salário, Casa, Lazer" class="${inputClass}">
+              <select name="Categoria" class="${inputClass}">${categoryOptions}</select>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="${labelClass}">Situação</label>
               <select id="fin-status-select" name="Status" class="${inputClass}">
-                <option value="Pendente">A Pagar (Pendente)</option>
-                <option value="Pago">Já Pago</option>
+                <option value="Pago">Já Pago (Na hora)</option>
+                <option value="Pendente">A Pagar (Fatura)</option>
               </select>
             </div>
             <div id="fin-payer-wrapper">
-              <label class="${labelClass}">Quem vai pagar</label>
+              <label class="${labelClass}">Quem pagou</label>
               <select id="fin-payer-select" name="QuemPagou" onchange="syncSharedChoice('payer')" class="${inputClass}">
                 <option value="Camille" ${state.currentUser === 'Camille' ? 'selected' : ''}>Camille</option>
                 <option value="Larissa" ${state.currentUser === 'Larissa' ? 'selected' : ''}>Larissa</option>
@@ -2264,131 +2170,55 @@
         `;
       } else if (type === 'Tarefas') {
         fieldsContainer.innerHTML = `
-          <div>
-            <label class="${labelClass}">O que precisa ser feito?</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Pagar internet, Comprar ração..." class="${inputClass}">
+          <div><label class="${labelClass}">O que precisa ser feito?</label><input type="text" name="Titulo" required placeholder="Ex: Pagar internet, Comprar ração..." class="${inputClass}"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="${labelClass}">Data</label><input type="date" name="Data" value="${today}" required class="${inputClass}"></div>
+            <div><label class="${labelClass}">Horário (opcional)</label><input type="time" name="Horario" class="${inputClass}"></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="${labelClass}">Data</label>
-              <input type="date" name="Data" value="${today}" required class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Horário (opcional)</label>
-              <input type="time" name="Horario" class="${inputClass}">
-            </div>
+            <div><label class="${labelClass}">Categoria</label><input type="text" name="Categoria" placeholder="Ex: Casa, Faculdade" class="${inputClass}"></div>
+            <div><label class="${labelClass}">Prioridade</label><select name="Prioridade" class="${inputClass}"><option value="Media">Média</option><option value="Alta">Alta</option><option value="Baixa">Baixa</option></select></div>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="${labelClass}">Categoria</label>
-              <input type="text" name="Categoria" placeholder="Ex: Casa, Faculdade" class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Prioridade</label>
-              <select name="Prioridade" class="${inputClass}">
-                <option value="Media">Média</option>
-                <option value="Alta">Alta</option>
-                <option value="Baixa">Baixa</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="${labelClass}">Vincular a Projeto (opcional)</label>
-            <select name="ProjetoID" class="${inputClass}">${projectOptions}</select>
-          </div>
+          <div><label class="${labelClass}">Vincular a Projeto (opcional)</label><select name="ProjetoID" class="${inputClass}">${projectOptions}</select></div>
           <input type="hidden" name="Status" value="Pendente">
         `;
       } else if (type === 'Agenda') {
         fieldsContainer.innerHTML = `
-          <div>
-            <label class="${labelClass}">Título do Compromisso</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Jantar juntas, Consulta, Prova..." class="${inputClass}">
+          <div><label class="${labelClass}">Título do Compromisso</label><input type="text" name="Titulo" required placeholder="Ex: Jantar juntas, Consulta..." class="${inputClass}"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="${labelClass}">Data</label><input type="date" name="Data" value="${today}" required class="${inputClass}"></div>
+            <div><label class="${labelClass}">Horário</label><input type="time" name="Horario" class="${inputClass}"></div>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="${labelClass}">Data</label>
-              <input type="date" name="Data" value="${today}" required class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Horário</label>
-              <input type="time" name="Horario" class="${inputClass}">
-            </div>
+            <div><label class="${labelClass}">Local</label><input type="text" name="Local" placeholder="Ex: Ponta Negra, IFRN" class="${inputClass}"></div>
+            <div><label class="${labelClass}">Categoria</label><input type="text" name="Categoria" placeholder="Ex: Date, Trabalho" class="${inputClass}"></div>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="${labelClass}">Local</label>
-              <input type="text" name="Local" placeholder="Ex: Ponta Negra, IFRN" class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Categoria</label>
-              <input type="text" name="Categoria" placeholder="Ex: Date, Trabalho" class="${inputClass}">
-            </div>
-          </div>
-          <div>
-            <label class="${labelClass}">Observação (opcional)</label>
-            <input type="text" name="Observacao" placeholder="Detalhes rápidos..." class="${inputClass}">
-          </div>
+          <div><label class="${labelClass}">Observação (opcional)</label><input type="text" name="Observacao" placeholder="Detalhes rápidos..." class="${inputClass}"></div>
         `;
       } else if (type === 'Habitos') {
         fieldsContainer.innerHTML = `
-          <div>
-            <label class="${labelClass}">Nome do Hábito</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Treinar, Ler 15 págs, Beber 2L água" class="${inputClass}">
-          </div>
-          <div>
-            <label class="${labelClass}">Frequência</label>
-            <select name="Frequencia" class="${inputClass}">
-              <option value="Diario">Diário</option>
-              <option value="Semanal">Semanal</option>
-            </select>
-          </div>
+          <div><label class="${labelClass}">Nome do Hábito</label><input type="text" name="Titulo" required placeholder="Ex: Treinar, Ler 15 págs, Beber 2L água" class="${inputClass}"></div>
+          <div><label class="${labelClass}">Frequência</label><select name="Frequencia" class="${inputClass}"><option value="Diario">Diário</option><option value="Semanal">Semanal</option></select></div>
           <input type="hidden" name="DatasConcluidas" value="">
         `;
       } else if (type === 'Metas') {
         fieldsContainer.innerHTML = `
-          <div>
-            <label class="${labelClass}">Título da Meta</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Caixinha Nubank, Reserva de emergência" class="${inputClass}">
-          </div>
+          <div><label class="${labelClass}">Objetivo / Título da Meta</label><input type="text" name="Titulo" required placeholder="Ex: Juntar R$ 10 mil até Julho 2027" class="${inputClass}"></div>
           <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="${labelClass}">Atual</label>
-              <input type="number" step="0.01" name="ValorAtual" value="0" required class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Alvo</label>
-              <input type="number" step="0.01" name="ValorAlvo" required placeholder="5000" class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Unidade</label>
-              <input type="text" name="Unidade" value="R$" placeholder="R$, livros..." class="${inputClass}">
-            </div>
+            <div><label class="${labelClass}">Já Guardado</label><input type="number" step="0.01" name="ValorAtual" value="0" required class="${inputClass}"></div>
+            <div><label class="${labelClass}">Valor Alvo</label><input type="number" step="0.01" name="ValorAlvo" required placeholder="10000" class="${inputClass}"></div>
+            <div><label class="${labelClass}">Unidade</label><input type="text" name="Unidade" value="R$" placeholder="R$" class="${inputClass}"></div>
           </div>
-          <div>
-            <label class="${labelClass}">Prazo (opcional)</label>
-            <input type="date" name="Prazo" class="${inputClass}">
-          </div>
+          <div><label class="${labelClass}">Prazo Final (para cálculo do guia)</label><input type="date" name="Prazo" value="2027-07-31" required class="${inputClass}"></div>
           <input type="hidden" name="Status" value="Em andamento">
         `;
       } else if (type === 'Projetos') {
         fieldsContainer.innerHTML = `
-          <div>
-            <label class="${labelClass}">Nome do Projeto</label>
-            <input type="text" name="Titulo" required placeholder="Ex: Viagem de férias, Montar escritório" class="${inputClass}">
-          </div>
-          <div>
-            <label class="${labelClass}">Descrição</label>
-            <input type="text" name="Descricao" placeholder="Resumo do plano..." class="${inputClass}">
-          </div>
+          <div><label class="${labelClass}">Nome do Projeto</label><input type="text" name="Titulo" required placeholder="Ex: Viagem de férias, Montar escritório" class="${inputClass}"></div>
+          <div><label class="${labelClass}">Descrição</label><input type="text" name="Descricao" placeholder="Resumo do plano..." class="${inputClass}"></div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="${labelClass}">Prazo</label>
-              <input type="date" name="Prazo" class="${inputClass}">
-            </div>
-            <div>
-              <label class="${labelClass}">Orçamento (R$)</label>
-              <input type="number" step="0.01" name="Orcamento" placeholder="0,00" class="${inputClass}">
-            </div>
+            <div><label class="${labelClass}">Prazo</label><input type="date" name="Prazo" class="${inputClass}"></div>
+            <div><label class="${labelClass}">Orçamento (R$)</label><input type="number" step="0.01" name="Orcamento" placeholder="0,00" class="${inputClass}"></div>
           </div>
           <input type="hidden" name="Status" value="Em andamento">
         `;
@@ -2402,86 +2232,50 @@
       btn.disabled = true;
       btn.textContent = isEditing ? 'Atualizando...' : 'Salvando...';
 
-      const formData = new FormData(e.target);
       const payload = {};
-      formData.forEach((value, key) => {
-        payload[key] = value;
-      });
+      new FormData(e.target).forEach((value, key) => { payload[key] = value; });
+      if (payload.QuemPagou === 'Ambas' || payload.Divisao === '50/50') payload.Espaco = 'Compartilhado';
+      if (state.modalType === 'Financas') payload.DataPagamento = payload.Status === 'Pago' ? getLocalTodayStr() : '';
 
-      if (payload.QuemPagou === 'Ambas' || payload.Divisao === '50/50') {
-        payload.Espaco = 'Compartilhado';
-      }
+      const apiCall = isEditing
+        ? callAxisApi('updateRecord', { aba: state.editingRecord.aba, id: state.editingRecord.id, updates: payload })
+        : callAxisApi('addRecord', { aba: state.modalType, payload });
 
-      if (state.modalType === 'Financas') {
-        if (payload.Status === 'Pago') {
-          payload.DataPagamento = getLocalTodayStr();
-        } else {
-          payload.DataPagamento = '';
-        }
-      }
-
-      if (isEditing) {
-        const { aba, id } = state.editingRecord;
-        callAxisApi('updateRecord', { aba, id, updates: payload })
-          .then(res => {
-            btn.disabled = false;
-            btn.textContent = 'Salvar alterações';
-            state.data = res.data;
-            if (aba === 'Financas' && payload.Data && payload.Data.length >= 7) {
-              state.selectedFinanceMonth = payload.Data.slice(0, 7);
-            }
-            closeCreateModal();
-            renderAll();
-            showToast('Lançamento atualizado!', 'success');
-          })
-          .catch(err => {
-            btn.disabled = false;
-            btn.textContent = 'Salvar alterações';
-            showToast('Erro ao atualizar: ' + err.message, 'error');
-          });
-      } else {
-        callAxisApi('addRecord', { aba: state.modalType, payload })
-          .then(res => {
-            btn.disabled = false;
-            btn.textContent = 'Salvar no AXIS';
-            state.data = res.data;
-            if (state.modalType === 'Financas' && payload.Data && payload.Data.length >= 7) {
-              state.selectedFinanceMonth = payload.Data.slice(0, 7);
-            }
-            closeCreateModal();
-            renderAll();
-            showToast('Adicionado ao AXIS!', 'success');
-          })
-          .catch(err => {
-            btn.disabled = false;
-            btn.textContent = 'Salvar no AXIS';
-            showToast('Erro ao salvar: ' + err.message, 'error');
-          });
-      }
+      apiCall
+        .then(res => {
+          btn.disabled = false;
+          btn.textContent = isEditing ? 'Salvar alterações' : 'Salvar no AXIS';
+          state.data = res.data;
+          const targetAba = isEditing ? state.editingRecord.aba : state.modalType;
+          if (targetAba === 'Financas' && payload.Data && payload.Data.length >= 7) {
+            state.selectedFinanceMonth = payload.Data.slice(0, 7);
+          }
+          closeCreateModal();
+          renderAll();
+          showToast(isEditing ? 'Atualizado com sucesso!' : 'Adicionado ao AXIS!', 'success');
+        })
+        .catch(err => {
+          btn.disabled = false;
+          btn.textContent = isEditing ? 'Salvar alterações' : 'Salvar no AXIS';
+          showToast('Erro: ' + err.message, 'error');
+        });
     }
 
-    // ==================== HELPERS VISUAIS E DE DATA ====================
+    // ==================== HELPERS ====================
     function renderSpaceBadge(itemOrSpace) {
       const isObj = itemOrSpace && typeof itemOrSpace === 'object';
       const espaco = isObj ? itemOrSpace.Espaco : itemOrSpace;
       const shared = isObj ? isSharedItem(itemOrSpace) : espaco === 'Compartilhado';
-
-      if (shared || espaco === 'Compartilhado') {
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30">Casal</span>`;
-      }
-      if (espaco === 'Camille') {
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">Camille</span>`;
-      }
-      if (espaco === 'Larissa') {
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">Larissa</span>`;
-      }
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30">Casal</span>`;
+      if (shared || espaco === 'Compartilhado') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30">Casal</span>`;
+      if (espaco === 'Camille') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">Camille</span>`;
+      if (espaco === 'Larissa') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">Larissa</span>`;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30">Casal</span>`;
     }
 
     function renderPriorityDot(prio) {
-      if (prio === 'Alta') return `<span title="Alta prioridade" class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>`;
-      if (prio === 'Baixa') return `<span title="Baixa prioridade" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>`;
-      return `<span title="Média prioridade" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`;
+      if (prio === 'Alta') return `<span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>`;
+      if (prio === 'Baixa') return `<span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>`;
+      return `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>`;
     }
 
     function getProjectName(projId) {
@@ -2491,68 +2285,42 @@
     }
 
     function emptyState(icon, text) {
-      return `
-        <div class="py-10 px-4 rounded-2xl bg-[#0F1623] border border-dashed border-[#1F2B40] text-center space-y-2">
-          <i class="fa-solid ${icon} text-xl text-slate-600"></i>
-          <p class="text-xs text-slate-400">${text}</p>
-        </div>
-      `;
+      return `<div class="py-10 px-4 rounded-2xl bg-[#0F1623] border border-dashed border-[#1F2B40] text-center space-y-2"><i class="fa-solid ${icon} text-xl text-slate-600"></i><p class="text-xs text-slate-400">${text}</p></div>`;
     }
 
-    function formatBRL(val) {
-      const num = Number(val) || 0;
-      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    function formatBRL(val) { return (Number(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 
     function formatDateBR(iso) {
       if (!iso || !iso.includes('-')) return iso || '';
-      const [y, m, d] = iso.split('-');
+      const [, m, d] = iso.split('-');
       return `${d}/${m}`;
     }
 
     function getLocalTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function getLastNDays(n) {
-      const arr = [];
-      const labels = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+      const arr = [], labels = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
       for (let i = n - 1; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
-        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        arr.push({ iso, dayLabel: labels[d.getDay()] });
+        arr.push({ iso: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, dayLabel: labels[d.getDay()] });
       }
       return arr;
     }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function showToast(msg, type = 'success') {
       const toast = document.getElementById('toast');
       const icon = document.getElementById('toast-icon');
       document.getElementById('toast-msg').textContent = msg;
-
-      if (type === 'error') {
-        icon.className = 'fa-solid fa-circle-exclamation text-rose-400';
-      } else if (type === 'info') {
-        icon.className = 'fa-solid fa-circle-notch fa-spin text-sky-400';
-      } else {
-        icon.className = 'fa-solid fa-circle-check text-emerald-400';
-      }
-
+      icon.className = type === 'error' ? 'fa-solid fa-circle-exclamation text-rose-400' : type === 'info' ? 'fa-solid fa-circle-notch fa-spin text-sky-400' : 'fa-solid fa-circle-check text-emerald-400';
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
